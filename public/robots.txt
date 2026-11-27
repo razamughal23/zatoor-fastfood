@@ -1,0 +1,3 @@
+# Private staff POS — no search engine may crawl or index this site.
+User-agent: *
+Disallow: /
