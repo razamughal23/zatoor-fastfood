@@ -1,0 +1,356 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  usePosData,
+  updateData,
+  todayStr,
+  computeTotals,
+  formatRs,
+  uid,
+} from "../../../lib/store";
+import Receipt from "../../../components/Receipt";
+
+export default function OrderPage() {
+  const { data } = usePosData();
+  const [activeCat, setActiveCat] = useState("all");
+  const [cart, setCart] = useState([]);
+  const [customerName, setCustomerName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [orderType, setOrderType] = useState("Takeaway");
+  const [tableNo, setTableNo] = useState("");
+  const [discountType, setDiscountType] = useState("flat");
+  const [discountValue, setDiscountValue] = useState("");
+  const [payment, setPayment] = useState("Cash");
+  const [receiptInvoice, setReceiptInvoice] = useState(null);
+  const [savedMsg, setSavedMsg] = useState("");
+
+  const taxPercent = data ? data.settings.taxPercent : 0;
+
+  const totals = useMemo(
+    () => computeTotals(cart, discountType, discountValue, taxPercent),
+    [cart, discountType, discountValue, taxPercent]
+  );
+
+  // Fire the print dialog once a "Save & Print" receipt is rendered.
+  useEffect(() => {
+    if (receiptInvoice) {
+      const t = setTimeout(() => window.print(), 120);
+      return () => clearTimeout(t);
+    }
+  }, [receiptInvoice]);
+
+  if (!data) return <div className="loading-screen">Loading…</div>;
+
+  const visibleItems = data.items.filter(
+    (i) =>
+      i.available && (activeCat === "all" || i.categoryId === activeCat)
+  );
+
+  function addToCart(item) {
+    setSavedMsg("");
+    setCart((prev) => {
+      const existing = prev.find((l) => l.itemId === item.id);
+      if (existing) {
+        return prev.map((l) =>
+          l.itemId === item.id ? { ...l, qty: l.qty + 1 } : l
+        );
+      }
+      return [
+        ...prev,
+        {
+          itemId: item.id,
+          name: item.name,
+          pricePaisa: item.pricePaisa,
+          qty: 1,
+          note: "",
+        },
+      ];
+    });
+  }
+
+  function changeQty(itemId, delta) {
+    setCart((prev) =>
+      prev
+        .map((l) =>
+          l.itemId === itemId ? { ...l, qty: l.qty + delta } : l
+        )
+        .filter((l) => l.qty > 0)
+    );
+  }
+
+  function removeLine(itemId) {
+    setCart((prev) => prev.filter((l) => l.itemId !== itemId));
+  }
+
+  function setNote(itemId, note) {
+    setCart((prev) =>
+      prev.map((l) => (l.itemId === itemId ? { ...l, note } : l))
+    );
+  }
+
+  function saveOrder(withPrint) {
+    if (cart.length === 0) return;
+    const t = computeTotals(cart, discountType, discountValue, taxPercent);
+    let created = null;
+    updateData((d) => {
+      const number = "INV-" + String(d.seq || 1).padStart(4, "0");
+      d.seq = (d.seq || 1) + 1;
+      created = {
+        id: uid(),
+        number,
+        dateStr: todayStr(),
+        createdAt: Date.now(),
+        customerName: customerName.trim(),
+        phone: phone.trim(),
+        orderType,
+        tableNo: orderType === "Dine-In" ? tableNo.trim() : "",
+        lines: cart.map((l) => ({ ...l })),
+        subtotalPaisa: t.subtotalPaisa,
+        discountPaisa: t.discountPaisa,
+        taxPaisa: t.taxPaisa,
+        totalPaisa: t.totalPaisa,
+        payment,
+        status: "active",
+      };
+      d.invoices.push(created);
+    });
+
+    setCart([]);
+    setCustomerName("");
+    setPhone("");
+    setTableNo("");
+    setDiscountValue("");
+    setSavedMsg(`Saved ${created.number} — ${formatRs(created.totalPaisa)}`);
+    if (withPrint) {
+      setReceiptInvoice(created);
+    }
+  }
+
+  return (
+    <div>
+      <h1 className="page-title">New Order</h1>
+      <p className="page-sub">Tap items to add them to the bill.</p>
+      {savedMsg ? <div className="info-box">✅ {savedMsg}</div> : null}
+
+      <div className="order-layout">
+        <div>
+          <div className="cat-tabs">
+            <button
+              className={"cat-tab" + (activeCat === "all" ? " active" : "")}
+              onClick={() => setActiveCat("all")}
+            >
+              All Items
+            </button>
+            {data.categories.map((c) => (
+              <button
+                key={c.id}
+                className={
+                  "cat-tab" + (activeCat === c.id ? " active" : "")
+                }
+                onClick={() => setActiveCat(c.id)}
+              >
+                {c.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="items-grid">
+            {visibleItems.map((item) => (
+              <button
+                key={item.id}
+                className="item-card"
+                onClick={() => addToCart(item)}
+              >
+                <span className="item-name">{item.name}</span>
+                <span className="item-price">
+                  {formatRs(item.pricePaisa)}
+                </span>
+              </button>
+            ))}
+            {visibleItems.length === 0 ? (
+              <p style={{ color: "#66707f" }}>
+                No items available in this category.
+              </p>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="bill-panel">
+          <h2>Bill</h2>
+          <label className="field">
+            <span>Customer Name</span>
+            <input
+              value={customerName}
+              onChange={(e) => setCustomerName(e.target.value)}
+              placeholder="e.g. Ahmed Khan"
+            />
+          </label>
+          <label className="field">
+            <span>Phone Number</span>
+            <input
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="03xx-xxxxxxx"
+            />
+          </label>
+          <div className="row-flex" style={{ marginBottom: 13 }}>
+            <div className="toggle-group">
+              {["Dine-In", "Takeaway", "Delivery"].map((t) => (
+                <button
+                  key={t}
+                  className={orderType === t ? "active" : ""}
+                  onClick={() => setOrderType(t)}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+            {orderType === "Dine-In" ? (
+              <input
+                value={tableNo}
+                onChange={(e) => setTableNo(e.target.value)}
+                placeholder="Table No."
+                style={{ width: 110 }}
+              />
+            ) : null}
+          </div>
+
+          <div className="cart-lines">
+            {cart.length === 0 ? (
+              <div className="empty-cart">
+                No items yet — tap an item to start the bill.
+              </div>
+            ) : (
+              cart.map((l) => (
+                <div key={l.itemId} className="cart-line">
+                  <div className="cart-line-top">
+                    <span className="cart-line-name">{l.name}</span>
+                    <span className="qty-ctrl">
+                      <button
+                        className="qty-btn"
+                        onClick={() => changeQty(l.itemId, -1)}
+                      >
+                        −
+                      </button>
+                      <span className="qty-val">{l.qty}</span>
+                      <button
+                        className="qty-btn"
+                        onClick={() => changeQty(l.itemId, 1)}
+                      >
+                        +
+                      </button>
+                    </span>
+                    <span className="line-total">
+                      {formatRs(l.pricePaisa * l.qty)}
+                    </span>
+                    <button
+                      className="remove-btn"
+                      title="Remove"
+                      onClick={() => removeLine(l.itemId)}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <input
+                    className="note-input"
+                    value={l.note}
+                    onChange={(e) => setNote(l.itemId, e.target.value)}
+                    placeholder="Note (e.g. extra spicy, no onion)"
+                  />
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="row-flex" style={{ marginBottom: 10 }}>
+            <span style={{ fontWeight: 600, fontSize: 14 }}>Discount</span>
+            <div className="toggle-group">
+              <button
+                className={discountType === "flat" ? "active" : ""}
+                onClick={() => setDiscountType("flat")}
+              >
+                Rs
+              </button>
+              <button
+                className={discountType === "percent" ? "active" : ""}
+                onClick={() => setDiscountType("percent")}
+              >
+                %
+              </button>
+            </div>
+            <input
+              type="number"
+              min="0"
+              step="any"
+              value={discountValue}
+              onChange={(e) => setDiscountValue(e.target.value)}
+              placeholder={discountType === "flat" ? "Amount" : "Percent"}
+              style={{ width: 110 }}
+            />
+          </div>
+
+          <div className="row-flex" style={{ marginBottom: 6 }}>
+            <span style={{ fontWeight: 600, fontSize: 14 }}>Payment</span>
+            <div className="toggle-group green">
+              {["Cash", "Online"].map((p) => (
+                <button
+                  key={p}
+                  className={payment === p ? "active" : ""}
+                  onClick={() => setPayment(p)}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="totals-box">
+            <div className="total-row">
+              <span>Subtotal</span>
+              <span>{formatRs(totals.subtotalPaisa)}</span>
+            </div>
+            {totals.discountPaisa > 0 ? (
+              <div className="total-row">
+                <span>Discount</span>
+                <span>− {formatRs(totals.discountPaisa)}</span>
+              </div>
+            ) : null}
+            {taxPercent > 0 ? (
+              <div className="total-row">
+                <span>Tax ({taxPercent}%)</span>
+                <span>{formatRs(totals.taxPaisa)}</span>
+              </div>
+            ) : null}
+            <div className="total-row grand">
+              <span>Total</span>
+              <span>{formatRs(totals.totalPaisa)}</span>
+            </div>
+          </div>
+
+          <div style={{ display: "flex", gap: 9, marginTop: 13 }}>
+            <button
+              className="btn btn-primary btn-lg"
+              style={{ flex: 1 }}
+              disabled={cart.length === 0}
+              onClick={() => saveOrder(true)}
+            >
+              🖨 Save &amp; Print
+            </button>
+            <button
+              className="btn btn-lg"
+              disabled={cart.length === 0}
+              onClick={() => saveOrder(false)}
+            >
+              Save Only
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="receipt-print-wrap" id="print-receipt">
+        <Receipt invoice={receiptInvoice} settings={data.settings} />
+      </div>
+    </div>
+  );
+}
