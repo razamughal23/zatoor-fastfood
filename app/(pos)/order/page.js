@@ -10,6 +10,9 @@ import {
   uid,
 } from "../../../lib/store";
 import Receipt from "../../../components/Receipt";
+import Kot from "../../../components/Kot";
+import { customerHistory } from "../../../lib/store";
+import { toast } from "react-toastify";
 
 export default function OrderPage() {
   const { data } = usePosData();
@@ -22,7 +25,7 @@ export default function OrderPage() {
   const [discountType, setDiscountType] = useState("flat");
   const [discountValue, setDiscountValue] = useState("");
   const [payment, setPayment] = useState("Cash");
-  const [receiptInvoice, setReceiptInvoice] = useState(null);
+  const [printJob, setPrintJob] = useState(null);
   const [savedMsg, setSavedMsg] = useState("");
 
   const taxPercent = data ? data.settings.taxPercent : 0;
@@ -32,13 +35,22 @@ export default function OrderPage() {
     [cart, discountType, discountValue, taxPercent]
   );
 
-  // Fire the print dialog once a "Save & Print" receipt is rendered.
+  // Fire the print dialog once a print job (bill / KOT) is rendered.
   useEffect(() => {
-    if (receiptInvoice) {
+    if (printJob) {
       const t = setTimeout(() => window.print(), 120);
       return () => clearTimeout(t);
     }
-  }, [receiptInvoice]);
+  }, [printJob]);
+
+  // Past orders for the phone number being typed (returning customer).
+  const history = useMemo(
+    () =>
+      data
+        ? customerHistory(data.invoices, phone)
+        : { count: 0, totalPaisa: 0, name: "", last: null },
+    [data, phone]
+  );
 
   if (!data) return <div className="loading-screen">Loading…</div>;
 
@@ -122,8 +134,11 @@ export default function OrderPage() {
     setTableNo("");
     setDiscountValue("");
     setSavedMsg(`Saved ${created.number} — ${formatRs(created.totalPaisa)}`);
+    toast.success(
+      `Order placed successfully! ${created.number} — ${formatRs(created.totalPaisa)}`
+    );
     if (withPrint) {
-      setReceiptInvoice(created);
+      setPrintJob({ invoice: created, kind: "both" });
     }
   }
 
@@ -194,6 +209,38 @@ export default function OrderPage() {
               placeholder="03xx-xxxxxxx"
             />
           </label>
+          {history.count > 0 ? (
+            <div className="cust-history">
+              <div>
+                <strong>Returning customer</strong> — {history.count} previous
+                order{history.count > 1 ? "s" : ""} · Total spent{" "}
+                {formatRs(history.totalPaisa)}
+              </div>
+              {history.last ? (
+                <div className="cust-history-last">
+                  Last:{" "}
+                  {new Date(history.last.createdAt).toLocaleDateString(
+                    "en-GB"
+                  )}{" "}
+                  —{" "}
+                  {history.last.lines
+                    .map((l) => `${l.qty}× ${l.name}`)
+                    .join(", ")}{" "}
+                  ({formatRs(history.last.totalPaisa)})
+                </div>
+              ) : null}
+              {history.name && !customerName ? (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  style={{ marginTop: 6 }}
+                  onClick={() => setCustomerName(history.name)}
+                >
+                  Use name: {history.name}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
           <div className="row-flex" style={{ marginBottom: 13 }}>
             <div className="toggle-group">
               {["Dine-In", "Takeaway", "Delivery"].map((t) => (
@@ -335,7 +382,7 @@ export default function OrderPage() {
               disabled={cart.length === 0}
               onClick={() => saveOrder(true)}
             >
-              🖨 Save &amp; Print
+              🖨 Save &amp; Print Bill + KOT
             </button>
             <button
               className="btn btn-lg"
@@ -349,7 +396,16 @@ export default function OrderPage() {
       </div>
 
       <div className="receipt-print-wrap" id="print-receipt">
-        <Receipt invoice={receiptInvoice} settings={data.settings} />
+        {printJob &&
+        (printJob.kind === "bill" || printJob.kind === "both") ? (
+          <Receipt invoice={printJob.invoice} settings={data.settings} />
+        ) : null}
+        {printJob &&
+        (printJob.kind === "kot" || printJob.kind === "both") ? (
+          <div className={printJob.kind === "both" ? "print-page-break" : ""}>
+            <Kot invoice={printJob.invoice} settings={data.settings} />
+          </div>
+        ) : null}
       </div>
     </div>
   );

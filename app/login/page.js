@@ -9,12 +9,19 @@ export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
   const [restaurantName, setRestaurantName] = useState("Restaurant POS");
 
   useEffect(() => {
     if (sessionStorage.getItem("pos_authed") === "1") {
       router.replace("/dashboard");
       return;
+    }
+    if (sessionStorage.getItem("pos_idle_signout") === "1") {
+      sessionStorage.removeItem("pos_idle_signout");
+      setInfo(
+        "You were signed out automatically after 6 hours without activity. Please log in again."
+      );
     }
     const data = loadData();
     if (data && data.settings && data.settings.restaurantName) {
@@ -28,6 +35,7 @@ export default function LoginPage() {
     const s = data.settings;
     if (username.trim() === s.username && password === s.password) {
       sessionStorage.setItem("pos_authed", "1");
+      sessionStorage.setItem("pos_last_activity", String(Date.now()));
       router.replace("/dashboard");
     } else {
       setError("Wrong username or password. Please try again.");
@@ -61,6 +69,7 @@ export default function LoginPage() {
             required
           />
         </label>
+        {info ? <div className="info-box">{info}</div> : null}
         {error ? <div className="error-box">{error}</div> : null}
         <button type="submit" className="btn btn-primary btn-block btn-lg">
           Login

@@ -9,6 +9,17 @@ import {
   searchInvoices,
 } from "../../../lib/store";
 import Receipt from "../../../components/Receipt";
+import Kot from "../../../components/Kot";
+import { toast } from "react-toastify";
+
+const CANCEL_REASONS = [
+  "Dummy / test entry",
+  "Customer cancelled the order",
+  "Wrong order entered",
+  "Duplicate entry",
+  "Payment not received",
+  "Other",
+];
 
 export default function InvoicesPage() {
   const { data, refresh } = usePosData();
@@ -16,14 +27,19 @@ export default function InvoicesPage() {
   const [dateFilter, setDateFilter] = useState(todayStr());
   const [allDates, setAllDates] = useState(false);
   const [selectedId, setSelectedId] = useState(null);
-  const [receiptInvoice, setReceiptInvoice] = useState(null);
+  const [printJob, setPrintJob] = useState(null);
+  const [cancelFor, setCancelFor] = useState(null);
+  const [reason, setReason] = useState(CANCEL_REASONS[0]);
+  const [note, setNote] = useState("");
+  const [pw, setPw] = useState("");
+  const [pwErr, setPwErr] = useState("");
 
   useEffect(() => {
-    if (receiptInvoice) {
+    if (printJob) {
       const t = setTimeout(() => window.print(), 120);
       return () => clearTimeout(t);
     }
-  }, [receiptInvoice]);
+  }, [printJob]);
 
   const results = useMemo(() => {
     if (!data) return [];
@@ -38,18 +54,37 @@ export default function InvoicesPage() {
     ? data.invoices.find((i) => i.id === selectedId)
     : null;
 
-  function cancelInvoice(inv) {
-    if (
-      !window.confirm(
-        `Cancel invoice ${inv.number}? It will stay in the records as CANCELLED and will no longer count in sales.`
-      )
-    )
+  function openCancel(inv) {
+    setReason(CANCEL_REASONS[0]);
+    setNote("");
+    setPw("");
+    setPwErr("");
+    setCancelFor(inv);
+  }
+
+  function confirmCancel() {
+    if (!cancelFor) return;
+    // Cancelling needs the login password, so staff cannot cancel
+    // an invoice on their own.
+    if (pw !== data.settings.password) {
+      setPwErr("Wrong password — the invoice was NOT cancelled.");
       return;
+    }
+    const fullReason = note.trim() ? `${reason} — ${note.trim()}` : reason;
+    const number = cancelFor.number;
     updateData((d) => {
-      const target = d.invoices.find((i) => i.id === inv.id);
-      if (target) target.status = "cancelled";
+      const target = d.invoices.find((i) => i.id === cancelFor.id);
+      if (target) {
+        target.status = "cancelled";
+        target.cancelReason = fullReason;
+        target.cancelledAt = Date.now();
+      }
     });
+    setCancelFor(null);
     refresh();
+    toast.success(
+      `Invoice ${number} cancelled — it stays in the records but no longer counts in sales.`
+    );
   }
 
   return (
@@ -101,14 +136,24 @@ export default function InvoicesPage() {
             <div className="spacer" />
             <button
               className="btn btn-sm"
-              onClick={() => setReceiptInvoice(selected)}
+              onClick={() =>
+                setPrintJob({ invoice: selected, kind: "bill" })
+              }
             >
-              🖨 Reprint
+              🖨 Reprint Bill
+            </button>
+            <button
+              className="btn btn-sm"
+              onClick={() =>
+                setPrintJob({ invoice: selected, kind: "kot" })
+              }
+            >
+              🍳 Print KOT
             </button>
             {selected.status === "active" ? (
               <button
                 className="btn btn-sm btn-danger"
-                onClick={() => cancelInvoice(selected)}
+                onClick={() => openCancel(selected)}
               >
                 Cancel Invoice
               </button>
@@ -144,6 +189,20 @@ export default function InvoicesPage() {
                 ? ` — Table ${selected.tableNo}`
                 : ""}
             </div>
+            {selected.status === "cancelled" ? (
+              <>
+                <div>
+                  <span className="k">Cancelled: </span>
+                  {selected.cancelledAt
+                    ? new Date(selected.cancelledAt).toLocaleString("en-GB")
+                    : "—"}
+                </div>
+                <div>
+                  <span className="k">Cancel Reason: </span>
+                  {selected.cancelReason || "—"}
+                </div>
+              </>
+            ) : null}
           </div>
           <table className="tbl">
             <thead>
@@ -250,8 +309,74 @@ export default function InvoicesPage() {
         </table>
       </div>
 
+      {cancelFor ? (
+        <div className="modal-overlay" onClick={() => setCancelFor(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ marginTop: 0 }}>Cancel {cancelFor.number}?</h2>
+            <p style={{ color: "#55606e", fontSize: 14 }}>
+              The invoice will stay in the records as{" "}
+              <strong>CANCELLED</strong> with the reason below, but it will
+              stop counting in Dashboard, Reports and Daily Closing totals.
+            </p>
+            <label className="field">
+              <span>Reason</span>
+              <select
+                value={reason}
+                onChange={(e) => setReason(e.target.value)}
+              >
+                {CANCEL_REASONS.map((r) => (
+                  <option key={r} value={r}>
+                    {r}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="field">
+              <span>Note (optional)</span>
+              <input
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                placeholder="Any extra detail"
+              />
+            </label>
+            <label className="field">
+              <span>Login password (required)</span>
+              <input
+                type="password"
+                value={pw}
+                onChange={(e) => setPw(e.target.value)}
+                placeholder="Enter the login password to confirm"
+                autoFocus
+              />
+            </label>
+            {pwErr ? <div className="error-box">{pwErr}</div> : null}
+            <div style={{ display: "flex", gap: 9, marginTop: 12 }}>
+              <button
+                className="btn btn-danger"
+                style={{ flex: 1 }}
+                onClick={confirmCancel}
+              >
+                Yes, Cancel Invoice
+              </button>
+              <button
+                className="btn"
+                style={{ flex: 1 }}
+                onClick={() => setCancelFor(null)}
+              >
+                Keep Invoice
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       <div className="receipt-print-wrap" id="print-receipt">
-        <Receipt invoice={receiptInvoice} settings={data.settings} />
+        {printJob && printJob.kind === "bill" ? (
+          <Receipt invoice={printJob.invoice} settings={data.settings} />
+        ) : null}
+        {printJob && printJob.kind === "kot" ? (
+          <Kot invoice={printJob.invoice} settings={data.settings} />
+        ) : null}
       </div>
     </div>
   );

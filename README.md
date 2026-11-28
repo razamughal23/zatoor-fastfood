@@ -81,3 +81,15 @@ Use an **80mm thermal printer** and set it as the computer's default
 printer. The receipt is designed for 80mm width. In the print dialog,
 choose the thermal printer and (if asked) paper size 80mm. The receipt
 also prints acceptably on a normal A4 printer.
+
+## New features (v4)
+
+- **Page-change loader:** a slim progress bar runs along the top whenever you move between pages, with a spinner screen while a page loads.
+- **Auto sign-out:** if nobody uses the app for **6 hours** (no clicks, keys or touch), it signs out by itself and asks for login again — handy if the counter PC is left open.
+- **Success popup:** placing an order now shows a green success toast with the invoice number and total (react-toastify).
+
+## New features (v5)
+
+- **KOT (Kitchen Order Ticket):** "Save & Print Bill + KOT" now prints the customer bill and a kitchen slip (items + quantities + notes, no prices, order type/table in big letters). Any invoice's KOT can be reprinted from the Invoices tab — a cancelled order's KOT is stamped "CANCELLED — DO NOT MAKE".
+- **Protected invoice cancellation:** cancelling now asks for a reason (plus an optional note) and the **login password** — staff cannot cancel alone. The invoice stays in the records as CANCELLED with its reason and time, and it is excluded from Dashboard, Reports and Daily Closing totals (it already was excluded from the money maths; now the record shows why).
+- **Customer history:** typing a phone number on the New Order page shows the returning customer's previous orders, total spent and last order, with a one-tap button to fill in their name.

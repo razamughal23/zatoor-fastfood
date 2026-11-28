@@ -1,4 +1,6 @@
 import "./globals.css";
+import NavLoader from "../components/NavLoader";
+import Toaster from "../components/Toaster";
 
 export const metadata = {
   title: "Zatoor Fast Food — POS",
@@ -15,7 +17,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <NavLoader />
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }

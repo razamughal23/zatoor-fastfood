@@ -36,8 +36,48 @@ export default function PosLayout({ children }) {
 
   function logout() {
     sessionStorage.removeItem("pos_authed");
+    sessionStorage.removeItem("pos_last_activity");
     router.replace("/login");
   }
+
+  // Auto sign-out after 6 hours without any activity (mouse, keys,
+  // clicks, touch). Activity simply refreshes the timestamp; a check
+  // runs every 30 seconds and once on mount (e.g. laptop slept).
+  useEffect(() => {
+    if (!ready) return;
+    const KEY = "pos_last_activity";
+    const LIMIT = 6 * 60 * 60 * 1000; // 6 hours
+    if (!sessionStorage.getItem(KEY)) {
+      sessionStorage.setItem(KEY, String(Date.now()));
+    }
+    function check() {
+      const last = Number(sessionStorage.getItem(KEY) || 0);
+      if (last && Date.now() - last > LIMIT) {
+        sessionStorage.removeItem("pos_authed");
+        sessionStorage.removeItem(KEY);
+        sessionStorage.setItem("pos_idle_signout", "1");
+        router.replace("/login");
+      }
+    }
+    check();
+    let lastWrite = 0;
+    function bump() {
+      const now = Date.now();
+      if (now - lastWrite > 5000) {
+        lastWrite = now;
+        sessionStorage.setItem(KEY, String(now));
+      }
+    }
+    const events = ["click", "keydown", "mousemove", "touchstart"];
+    events.forEach((ev) =>
+      window.addEventListener(ev, bump, { passive: true })
+    );
+    const iv = setInterval(check, 30000);
+    return () => {
+      events.forEach((ev) => window.removeEventListener(ev, bump));
+      clearInterval(iv);
+    };
+  }, [ready, router]);
 
   if (!ready) {
     return <div className="loading-screen">Loading…</div>;
