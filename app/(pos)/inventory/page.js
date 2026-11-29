@@ -8,6 +8,7 @@ import {
   rsToPaisa,
   uid,
 } from "../../../lib/store";
+import { downloadMenuJson } from "../../../lib/menuExport";
 
 /* Size rows editor — shared by the Add Item form and the Edit modal.
    Rows are {name, price} strings while editing; rowsToSizes() converts
@@ -409,6 +410,18 @@ export default function MenuPage() {
         Add categories and items, update prices any time. Changes appear in
         New Order immediately.
       </p>
+      <div style={{ marginBottom: 18 }}>
+        <button
+          className="btn btn-primary"
+          onClick={() => data && downloadMenuJson(data)}
+          disabled={!data}
+        >
+          ⬇ Export Menu (menu.json)
+        </button>
+        <span style={{ color: "#66707f", fontSize: 13, marginLeft: 10 }}>
+          Website ka menu update karne ke liye yeh file owner ko dein.
+        </span>
+      </div>
 
       <div className="panel">
         <h2>Categories</h2>
@@ -507,8 +520,11 @@ export default function MenuPage() {
                 className="row-flex"
                 style={{
                   justifyContent: "space-between",
-                  borderTop: "1px solid #edf0f4",
-                  padding: "9px 0",
+                  border: "1px solid #d3dae4",
+                  borderRadius: 10,
+                  background: "#fbfcfe",
+                  padding: "10px 12px",
+                  marginBottom: 8,
                 }}
               >
                 <div>
@@ -616,7 +632,7 @@ export default function MenuPage() {
         ) : null}
       </div>
 
-      <div className="panel">
+      <div className="panel inv-boxed">
         <h2>All Items ({data.items.length})</h2>
         <table className="tbl">
           <thead>

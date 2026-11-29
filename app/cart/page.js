@@ -79,10 +79,10 @@ export default function PublicCartPage() {
       <PublicNav />
       <section className="pub-hero pub-hero-small">
         <div className="pub-wrap pub-hero-inner">
-          <Link href="/menu" className="pub-back-link">
+          <Link href="/" className="pub-back-link">
             ← Back to Menu
           </Link>
-          <div className="pub-kicker" style={{ color: "#f5a301" }}>
+          <div className="pub-kicker" style={{ color: "#d97706" }}>
             Your order
           </div>
           <h1 style={{ fontSize: 44 }}>Your Cart</h1>
@@ -103,7 +103,7 @@ export default function PublicCartPage() {
             <div style={{ fontSize: 44 }}>🛒</div>
             <h2>Your cart is empty</h2>
             <p>Browse the menu and add some items to get started.</p>
-            <Link href="/menu" className="pub-btn pub-btn-primary">
+            <Link href="/" className="pub-btn pub-btn-primary">
               Browse Menu
             </Link>
           </div>

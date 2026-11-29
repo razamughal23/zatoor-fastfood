@@ -1,7 +1,7 @@
-# Public pages (/ and /menu) are indexable; every staff POS page is not.
+# The homepage (/) is the only public page — it carries the full menu.
+# /menu permanently redirects to /. Every staff POS page is disallowed.
 User-agent: *
 Allow: /
-Allow: /menu
 Disallow: /login
 Disallow: /dashboard
 Disallow: /order

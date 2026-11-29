@@ -179,3 +179,29 @@ system ke andar chalta hai.
 5. **Printer:** Bill browser ke print dialog se print hota hai. Print
    karte waqt apna thermal printer select karein aur paper size
    **80mm** rakhein.
+
+## Website Ka Menu Update Karna — Export Menu (menu.json)
+
+Website (homepage) ka menu aik hi file se chalta hai: **menu.json**.
+Menu ka format (schema) pakka tay hai — aayenda menu ki har update
+sirf aur sirf isi aik file ko badlegi, koi aur file ya setting nahi
+chhuay gi. Koi online/cloud account nahi chahiye; sab kuch local hai.
+
+**Staff ke steps (POS mein):**
+
+1. POS mein login karke **Inventory** kholein aur poora menu tayyar
+   kar lein — categories, items (prices aur sizes ke sath), deals —
+   sab kuch bilkul final kar lein.
+2. Inventory page ke upar **"⬇ Export Menu (menu.json)"** button
+   dabayein. Aik file **menu.json** download ho jayegi.
+3. Ye file owner ko de dein (WhatsApp / USB / email — jo asaan ho).
+
+**Owner ke steps:**
+
+4. menu.json file **Muse ko bhej dein**.
+5. Muse sirf is file ko GitHub par update karega — Vercel khud
+   redeploy ho jayega aur homepage par naya menu nazar aane lagega.
+
+Note: POS ke andar ki tabdeeli khud-ba-khud website par nahi jati —
+website tab hi update hoti hai jab nayi menu.json deploy ho. POS
+apna roz ka kaam hamesha ki tarah local hi karta rahega.

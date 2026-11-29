@@ -16,8 +16,6 @@ export default function PublicNav() {
           <span>{SITE.name}</span>
         </Link>
         <nav className="pub-nav-links">
-          <Link href="/">Home</Link>
-          <Link href="/menu">Menu</Link>
           <Link href="/cart" className="pub-cart-link">
             🛒 Cart
             {count > 0 ? <span className="pub-cart-badge">{count}</span> : null}

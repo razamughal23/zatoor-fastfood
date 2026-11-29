@@ -30,7 +30,7 @@ export default function PublicFooter() {
             </li>
             <li>🚚 Free delivery within 2 km · Rs 100 up to 6 km</li>
             <li>
-              <Link href="/menu">🍽️ See the full menu</Link>
+              <Link href="/">🍽️ See the full menu</Link>
             </li>
           </ul>
         </div>
