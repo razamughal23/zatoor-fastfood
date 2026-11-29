@@ -254,6 +254,11 @@ export default function MenuPage() {
 
   const deals = data.deals || [];
 
+  // A component line is one item VARIANT: the same item in two sizes
+  // is two lines. Legacy components (saved before sizes existed in
+  // deals) have no size — they key and behave as the plain item.
+  const compKey = (c) => c.itemId + "::" + (c.size || "");
+
   function openDealBuilder(deal) {
     if (deal) {
       setDealBuilder({
@@ -263,6 +268,7 @@ export default function MenuPage() {
           const item = data.items.find((i) => i.id === c.itemId);
           return {
             itemId: c.itemId,
+            size: c.size || null,
             name: c.name || (item ? item.name : "Item"),
             pricePaisa:
               c.pricePaisa != null
@@ -299,20 +305,26 @@ export default function MenuPage() {
     return components.reduce((s, c) => s + c.pricePaisa * c.qty, 0);
   }
 
-  function dealBuilderAdd(item) {
+  // size is null for a plain item; for a sized item the picker passes
+  // the chosen size and the component snapshots THAT variant: its name
+  // carries the size ("Cheese Lover (Large)") and its price is the
+  // size's price — never the item's headline price.
+  function dealBuilderAdd(item, size) {
     setDealBuilder((b) => {
       if (!b) return b;
-      const existing = b.components.find((c) => c.itemId === item.id);
+      const key = item.id + "::" + (size ? size.name : "");
+      const existing = b.components.find((c) => compKey(c) === key);
       const components = existing
         ? b.components.map((c) =>
-            c.itemId === item.id ? { ...c, qty: c.qty + 1 } : c
+            compKey(c) === key ? { ...c, qty: c.qty + 1 } : c
           )
         : [
             ...b.components,
             {
               itemId: item.id,
-              name: item.name,
-              pricePaisa: item.pricePaisa,
+              size: size ? size.name : null,
+              name: size ? `${item.name} (${size.name})` : item.name,
+              pricePaisa: size ? size.pricePaisa : item.pricePaisa,
               qty: 1,
             },
           ];
@@ -320,22 +332,22 @@ export default function MenuPage() {
     });
   }
 
-  function dealBuilderQty(itemId, delta) {
+  function dealBuilderQty(key, delta) {
     setDealBuilder((b) => {
       if (!b) return b;
       const components = b.components
-        .map((c) => (c.itemId === itemId ? { ...c, qty: c.qty + delta } : c))
+        .map((c) => (compKey(c) === key ? { ...c, qty: c.qty + delta } : c))
         .filter((c) => c.qty > 0);
       return { ...b, components };
     });
   }
 
-  function dealBuilderRemove(itemId) {
+  function dealBuilderRemove(key) {
     setDealBuilder((b) =>
       b
         ? {
             ...b,
-            components: b.components.filter((c) => c.itemId !== itemId),
+            components: b.components.filter((c) => compKey(c) !== key),
           }
         : b
     );
@@ -363,12 +375,18 @@ export default function MenuPage() {
       setDealBuilder({ ...b, err: "Deal price must be more than Rs 0." });
       return;
     }
-    const components = b.components.map((c) => ({
-      itemId: c.itemId,
-      qty: c.qty,
-      name: c.name,
-      pricePaisa: c.pricePaisa,
-    }));
+    const components = b.components.map((c) => {
+      const out = {
+        itemId: c.itemId,
+        qty: c.qty,
+        name: c.name,
+        pricePaisa: c.pricePaisa,
+      };
+      // Optional: present only on sized variants, so deals saved
+      // before this field existed keep their exact old shape.
+      if (c.size) out.size = c.size;
+      return out;
+    });
     updateData((d) => {
       if (!Array.isArray(d.deals)) d.deals = [];
       if (b.id) {
@@ -831,8 +849,68 @@ export default function MenuPage() {
                     .includes(dealBuilder.search.trim().toLowerCase())
                 )
                 .map((item) => {
+                  const hasSizes = item.sizes && item.sizes.length > 0;
+                  if (hasSizes) {
+                    // Sized item: one chip per size — tapping a chip
+                    // adds THAT variant to the deal. Different sizes
+                    // of the same item are separate component lines.
+                    const anyInDeal = dealBuilder.components.some(
+                      (c) => c.itemId === item.id
+                    );
+                    return (
+                      <div
+                        key={item.id}
+                        className={
+                          "deal-pick-row deal-pick-sized" +
+                          (anyInDeal ? " in-deal" : "")
+                        }
+                      >
+                        <span className="deal-pick-name">
+                          {item.name}
+                          {!item.available ? (
+                            <span
+                              className="badge badge-red"
+                              style={{ marginLeft: 8 }}
+                            >
+                              Unavailable
+                            </span>
+                          ) : null}
+                        </span>
+                        <span style={{ color: "#66707f", fontSize: 12.5 }}>
+                          Choose a size:
+                        </span>
+                        <div className="deal-size-chips">
+                          {item.sizes.map((s) => {
+                            const variant = dealBuilder.components.find(
+                              (c) =>
+                                c.itemId === item.id && (c.size || "") === s.name
+                            );
+                            return (
+                              <button
+                                key={s.name}
+                                type="button"
+                                className={
+                                  "deal-size-chip" +
+                                  (variant ? " in-deal" : "")
+                                }
+                                onClick={() => dealBuilderAdd(item, s)}
+                              >
+                                {s.name} · {formatRs(s.pricePaisa)}
+                                {variant ? (
+                                  <span className="deal-size-chip-qty">
+                                    {" "}
+                                    — in deal ×{variant.qty}
+                                  </span>
+                                ) : null}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  }
                   const inDeal = dealBuilder.components.find(
-                    (c) => c.itemId === item.id
+                    (c) => c.itemId === item.id && !c.size
                   );
                   return (
                     <button
@@ -852,7 +930,6 @@ export default function MenuPage() {
                         ) : null}
                       </span>
                       <span className="deal-pick-price">
-                        {item.sizes && item.sizes.length ? "from " : ""}
                         {formatRs(item.pricePaisa)}
                       </span>
                       {inDeal ? (
@@ -864,7 +941,9 @@ export default function MenuPage() {
                             <button
                               type="button"
                               className="qty-btn"
-                              onClick={() => dealBuilderQty(item.id, -1)}
+                              onClick={() =>
+                                dealBuilderQty(item.id + "::", -1)
+                              }
                             >
                               −
                             </button>
@@ -872,7 +951,9 @@ export default function MenuPage() {
                             <button
                               type="button"
                               className="qty-btn"
-                              onClick={() => dealBuilderQty(item.id, 1)}
+                              onClick={() =>
+                                dealBuilderQty(item.id + "::", 1)
+                              }
                             >
                               +
                             </button>
@@ -904,16 +985,31 @@ export default function MenuPage() {
                 </div>
               ) : (
                 dealBuilder.components.map((c) => (
-                  <div key={c.itemId} className="deal-chosen-row">
-                    <span style={{ flex: 1, fontWeight: 600 }}>
-                      {c.qty}× {c.name}
+                  <div key={compKey(c)} className="deal-chosen-row">
+                    <span style={{ flex: 1, fontWeight: 600 }}>{c.name}</span>
+                    <span className="qty-ctrl">
+                      <button
+                        type="button"
+                        className="qty-btn"
+                        onClick={() => dealBuilderQty(compKey(c), -1)}
+                      >
+                        −
+                      </button>
+                      <span className="qty-val">{c.qty}</span>
+                      <button
+                        type="button"
+                        className="qty-btn"
+                        onClick={() => dealBuilderQty(compKey(c), 1)}
+                      >
+                        +
+                      </button>
                     </span>
                     <span>{formatRs(c.pricePaisa * c.qty)}</span>
                     <button
                       type="button"
                       className="remove-btn"
                       title="Remove from deal"
-                      onClick={() => dealBuilderRemove(c.itemId)}
+                      onClick={() => dealBuilderRemove(compKey(c))}
                     >
                       ✕
                     </button>

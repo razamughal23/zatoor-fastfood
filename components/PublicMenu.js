@@ -62,9 +62,15 @@ export default function PublicMenu({ categories, deals, toppings }) {
   }, [menuCats]);
   const dealImage = (deal) => {
     for (const comp of deal.components || []) {
-      const img = itemImageByName.get(
-        String(comp.itemName || comp.name || "").toLowerCase()
-      );
+      const raw = String(comp.itemName || comp.name || "");
+      // A sized component's name carries its variant ("Cheese Lover
+      // (Large)") — match the bare item name too so the card anchors
+      // to that item's photo instead of the hero fallback.
+      const img =
+        itemImageByName.get(raw.toLowerCase()) ||
+        itemImageByName.get(
+          raw.replace(/\s*\([^)]*\)\s*$/, "").toLowerCase()
+        );
       if (img) return img;
     }
     return "/images/hero.jpg";

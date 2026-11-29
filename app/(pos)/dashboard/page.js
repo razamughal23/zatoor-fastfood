@@ -14,19 +14,40 @@ export default function DashboardPage() {
   const { data, refresh } = usePosData();
   const [openingInput, setOpeningInput] = useState("");
   const [editingOpening, setEditingOpening] = useState(false);
+  const [accountInput, setAccountInput] = useState("");
+  const [editingAccount, setEditingAccount] = useState(false);
 
   if (!data) return <div className="loading-screen">Loading…</div>;
 
   const today = todayStr();
   const s = daySummary(data, today);
 
+  // Both floats live side by side in dayInfo[today] — each saver
+  // merges into the existing record so setting one never wipes
+  // the other.
   function saveOpening() {
     const paisa = rsToPaisa(openingInput);
     updateData((d) => {
       if (!d.dayInfo) d.dayInfo = {};
-      d.dayInfo[today] = { openingCashPaisa: paisa };
+      d.dayInfo[today] = {
+        ...(d.dayInfo[today] || {}),
+        openingCashPaisa: paisa,
+      };
     });
     setEditingOpening(false);
+    refresh();
+  }
+
+  function saveAccountOpening() {
+    const paisa = rsToPaisa(accountInput);
+    updateData((d) => {
+      if (!d.dayInfo) d.dayInfo = {};
+      d.dayInfo[today] = {
+        ...(d.dayInfo[today] || {}),
+        openingAccountPaisa: paisa,
+      };
+    });
+    setEditingAccount(false);
     refresh();
   }
 
@@ -78,6 +99,13 @@ export default function DashboardPage() {
             Opening + Cash sale − Expenses
           </div>
         </div>
+        <div className="stat-card accent">
+          <div className="stat-label">Expected Cash in Account</div>
+          <div className="stat-value">{formatRs(s.expectedAccountPaisa)}</div>
+          <div className="stat-note">
+            Account Float + Online sale
+          </div>
+        </div>
       </div>
 
       <div className="panel">
@@ -124,6 +152,56 @@ export default function DashboardPage() {
             </button>
             <span style={{ color: "#66707f", fontSize: 13 }}>
               Cash that was in the drawer when the day started.
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="panel">
+        <h2>Account Float (Online Account)</h2>
+        {editingAccount ? (
+          <div className="row-flex">
+            <input
+              type="number"
+              min="0"
+              step="any"
+              placeholder="Amount in Rs"
+              value={accountInput}
+              onChange={(e) => setAccountInput(e.target.value)}
+              autoFocus
+              style={{ maxWidth: 220 }}
+            />
+            <button className="btn btn-primary" onClick={saveAccountOpening}>
+              Save
+            </button>
+            <button
+              className="btn"
+              onClick={() => setEditingAccount(false)}
+            >
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <div className="row-flex">
+            <div style={{ fontSize: 22, fontWeight: 700 }}>
+              {formatRs(s.openingAccountPaisa)}
+            </div>
+            <button
+              className="btn btn-sm"
+              onClick={() => {
+                setAccountInput(
+                  s.openingAccountPaisa
+                    ? String(s.openingAccountPaisa / 100)
+                    : ""
+                );
+                setEditingAccount(true);
+              }}
+            >
+              {s.openingAccountPaisa ? "Edit" : "Set Account Float"}
+            </button>
+            <span style={{ color: "#66707f", fontSize: 13 }}>
+              Money in the online / bank account when the day started.
+              Online payments add to this.
             </span>
           </div>
         )}

@@ -122,11 +122,15 @@ export default function OrderPage() {
     // or deleted from the menu.
     const components = (deal.components || []).map((c) => {
       const item = data.items.find((i) => i.id === c.itemId);
-      return {
+      const out = {
         itemId: c.itemId,
+        // The name snapshot carries the size ("Cheese Lover (Large)"),
+        // so the bill panel, receipt and KOT all show the variant.
         name: c.name || (item ? item.name : "Item"),
         qty: c.qty,
       };
+      if (c.size) out.size = c.size;
+      return out;
     });
     const lineId = "deal:" + deal.id;
     setCart((prev) => {

@@ -784,6 +784,39 @@ table.tbl tr.clickable:hover {
   color: #e8590c;
   font-weight: 700;
 }
+/* Sized item in the deal picker: name on top, one chip per size. */
+.deal-pick-sized {
+  flex-wrap: wrap;
+  cursor: default;
+}
+.deal-size-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+.deal-size-chip {
+  border: 1px solid #ccd3dd;
+  background: #fff;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.deal-size-chip:hover {
+  background: #fff7f1;
+  border-color: #e8590c;
+}
+.deal-size-chip.in-deal {
+  background: #fdf3e3;
+  border-color: #e8590c;
+}
+.deal-size-chip-qty {
+  color: #b34a00;
+  font-weight: 700;
+}
 .deal-chosen {
   border: 1px dashed #c9d1dd;
   border-radius: 10px;

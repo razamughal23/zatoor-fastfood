@@ -20,7 +20,7 @@ export default function ReportsPage() {
     );
     const totalSalePaisa = active.reduce((s, i) => s + i.totalPaisa, 0);
     const cashPaisa = active
-      .filter((i) => i.payment === "Cash")
+      .filter((i) => i.payment !== "Online")
       .reduce((s, i) => s + i.totalPaisa, 0);
     const onlinePaisa = active
       .filter((i) => i.payment === "Online")
@@ -100,11 +100,11 @@ export default function ReportsPage() {
           <div className="stat-note">{report.bills} bills</div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Cash</div>
+          <div className="stat-label">Cash Sales</div>
           <div className="stat-value">{formatRs(report.cashPaisa)}</div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Online</div>
+          <div className="stat-label">Online Sales</div>
           <div className="stat-value">{formatRs(report.onlinePaisa)}</div>
         </div>
         <div className="stat-card">
