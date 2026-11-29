@@ -18,7 +18,11 @@ export default function MenuPage() {
 
   const emptyItemForm = { name: "", price: "", categoryId: "", available: true };
   const [itemForm, setItemForm] = useState(emptyItemForm);
-  const [editingItemId, setEditingItemId] = useState(null);
+  // Edit happens in a popup (owner request): the item being edited and
+  // its form live here; the top form is add-only.
+  const [editTarget, setEditTarget] = useState(null);
+  const [editForm, setEditForm] = useState(emptyItemForm);
+  const [editErr, setEditErr] = useState("");
 
   if (!data) return <div className="loading-screen">Loading…</div>;
 
@@ -69,46 +73,66 @@ export default function MenuPage() {
 
   /* ---------------- Items ---------------- */
 
-  function saveItem() {
+  function addItem() {
     const name = itemForm.name.trim();
     if (!name) return;
     const pricePaisa = rsToPaisa(itemForm.price);
     const categoryId = itemForm.categoryId || (data.categories[0] || {}).id;
     if (!categoryId) return;
-    if (editingItemId) {
-      updateData((d) => {
-        const it = d.items.find((i) => i.id === editingItemId);
-        if (it) {
-          it.name = name;
-          it.pricePaisa = pricePaisa;
-          it.categoryId = categoryId;
-          it.available = itemForm.available;
-        }
+    updateData((d) => {
+      d.items.push({
+        id: uid(),
+        name,
+        pricePaisa,
+        categoryId,
+        available: itemForm.available,
       });
-    } else {
-      updateData((d) => {
-        d.items.push({
-          id: uid(),
-          name,
-          pricePaisa,
-          categoryId,
-          available: itemForm.available,
-        });
-      });
-    }
+    });
     setItemForm(emptyItemForm);
-    setEditingItemId(null);
     refresh();
   }
 
-  function editItem(item) {
-    setEditingItemId(item.id);
-    setItemForm({
+  function openEdit(item) {
+    setEditTarget(item);
+    setEditForm({
       name: item.name,
       price: String(item.pricePaisa / 100),
       categoryId: item.categoryId,
       available: item.available,
     });
+    setEditErr("");
+  }
+
+  function closeEdit() {
+    setEditTarget(null);
+    setEditErr("");
+  }
+
+  function saveEdit() {
+    if (!editTarget) return;
+    const name = editForm.name.trim();
+    if (!name) {
+      setEditErr("Item name is required.");
+      return;
+    }
+    const pricePaisa = rsToPaisa(editForm.price);
+    const categoryId = editForm.categoryId || (data.categories[0] || {}).id;
+    if (!categoryId) {
+      setEditErr("Please pick a category.");
+      return;
+    }
+    const id = editTarget.id;
+    updateData((d) => {
+      const it = d.items.find((i) => i.id === id);
+      if (it) {
+        it.name = name;
+        it.pricePaisa = pricePaisa;
+        it.categoryId = categoryId;
+        it.available = editForm.available;
+      }
+    });
+    closeEdit();
+    refresh();
   }
 
   function deleteItem(item) {
@@ -116,10 +140,7 @@ export default function MenuPage() {
     updateData((d) => {
       d.items = d.items.filter((i) => i.id !== item.id);
     });
-    if (editingItemId === item.id) {
-      setEditingItemId(null);
-      setItemForm(emptyItemForm);
-    }
+    if (editTarget && editTarget.id === item.id) closeEdit();
     refresh();
   }
 
@@ -217,7 +238,7 @@ export default function MenuPage() {
       </div>
 
       <div className="panel">
-        <h2>{editingItemId ? "Edit Item" : "Add Item"}</h2>
+        <h2>Add Item</h2>
         <div className="row-flex">
           <input
             value={itemForm.name}
@@ -264,20 +285,9 @@ export default function MenuPage() {
             />
             Available
           </label>
-          <button className="btn btn-primary" onClick={saveItem}>
-            {editingItemId ? "Save Changes" : "+ Add Item"}
+          <button className="btn btn-primary" onClick={addItem}>
+            + Add Item
           </button>
-          {editingItemId ? (
-            <button
-              className="btn"
-              onClick={() => {
-                setEditingItemId(null);
-                setItemForm(emptyItemForm);
-              }}
-            >
-              Cancel Edit
-            </button>
-          ) : null}
         </div>
       </div>
 
@@ -314,7 +324,7 @@ export default function MenuPage() {
                 <td className="num">
                   <button
                     className="btn btn-sm"
-                    onClick={() => editItem(item)}
+                    onClick={() => openEdit(item)}
                   >
                     Edit
                   </button>{" "}
@@ -337,6 +347,77 @@ export default function MenuPage() {
           </tbody>
         </table>
       </div>
+
+      {editTarget ? (
+        <div className="modal-overlay" onClick={closeEdit}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ marginTop: 0 }}>Edit Item</h2>
+            <label className="field">
+              <span>Item name</span>
+              <input
+                value={editForm.name}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, name: e.target.value })
+                }
+                autoFocus
+              />
+            </label>
+            <label className="field">
+              <span>Price (Rs)</span>
+              <input
+                type="number"
+                min="0"
+                step="any"
+                value={editForm.price}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, price: e.target.value })
+                }
+              />
+            </label>
+            <label className="field">
+              <span>Category</span>
+              <select
+                value={editForm.categoryId}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, categoryId: e.target.value })
+                }
+              >
+                {data.categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label
+              className="row-flex"
+              style={{ gap: 6, fontSize: 14, fontWeight: 600 }}
+            >
+              <input
+                type="checkbox"
+                checked={editForm.available}
+                onChange={(e) =>
+                  setEditForm({ ...editForm, available: e.target.checked })
+                }
+              />
+              Available
+            </label>
+            {editErr ? <div className="error-box">{editErr}</div> : null}
+            <div style={{ display: "flex", gap: 9, marginTop: 12 }}>
+              <button
+                className="btn btn-primary"
+                style={{ flex: 1 }}
+                onClick={saveEdit}
+              >
+                Save Changes
+              </button>
+              <button className="btn" style={{ flex: 1 }} onClick={closeEdit}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
