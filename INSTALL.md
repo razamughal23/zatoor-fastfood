@@ -113,6 +113,40 @@ aur `npm run build` dobara nahi karne (jab tak nayi files na aayi hon).
    Step 5 mein `.env.local` mein rakha tha.
 3. Andar a jayein ge. 🎉
 
+## Step 9 — App ko system par "Install" karein (aik dafa)
+
+POS ko aam app ki tarah bhi install kiya ja sakta hai — phir wo desktop
+ke icon se khule ga, browser ki aam window jaisa nahi lage ga.
+
+1. Pehle server chalayein — POS folder mein **start-zatoor** wali file
+   **double-click** karein:
+   - Windows: **start-zatoor.bat**
+   - Mac: **start-zatoor.command** — agar double-click par na khule to
+     file par **right-click → Open** karein. Phir bhi na chale to
+     Terminal mein POS folder ke andar sirf aik dafa ye chalayein:
+     `chmod +x start-zatoor.command`
+   Server chalne lage ga aur browser khud khul jayega. (Agar app pehle
+   kabhi build na hua ho to start wali file pehli dafa khud build bhi
+   kar leti hai — thora intezaar karein.)
+2. Chrome mein **http://localhost:3000** khula hona chahiye (na khula ho
+   to khud khol lein) aur **login** kar lein.
+3. Address bar ke right side par **install wala icon** (chhota monitor
+   jis par neeche teer ho) nazar aye ga — us par click karke **Install**
+   dabayein.
+   - Icon na mile to Chrome ke **⋮ menu** mein jayein → **Save and
+     share** → **Install page as app** (kuch versions mein seedha
+     **"Install Zatoor Fast Food"** likha aata hai).
+4. Desktop par **Zatoor** ka icon a jayega. 🎉
+
+**Roz ka tareeqa:** pehle **start-zatoor** wali file chalayein (server
+ke liye — us window ko khula rakhein), phir desktop ke **Zatoor icon**
+se app kholein. **Internet ki zaroorat nahi** — sab kuch aap ke apne
+system ke andar chalta hai.
+
+> ℹ️ Install **usi Chrome browser** mein karein jahan aap roz POS
+> chalate hain — POS ka data bhi usi browser mein save hota hai
+> (neeche wali zaroori baat #1 dekhein).
+
 ---
 
 ## ⚠️ Bohat Zaroori Batein
