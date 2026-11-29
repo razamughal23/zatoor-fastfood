@@ -33,14 +33,22 @@ export default function SettingsPage() {
 
   function saveSettings() {
     updateData((d) => {
+      const newUsername = form.username.trim() || d.settings.username;
+      const newPassword = form.password || d.settings.password;
+      // If the login itself changed here, mark it as user-chosen so
+      // the .env.local migration in loadData() never overwrites it.
+      const loginChanged =
+        newUsername !== d.settings.username ||
+        newPassword !== d.settings.password;
       d.settings = {
         ...d.settings,
         restaurantName: form.restaurantName.trim() || d.settings.restaurantName,
         address: form.address,
         phone: form.phone,
         taxPercent: parseFloat(form.taxPercent) || 0,
-        username: form.username.trim() || d.settings.username,
-        password: form.password || d.settings.password,
+        username: newUsername,
+        password: newPassword,
+        ...(loginChanged ? { loginCustomized: true } : {}),
       };
     });
     setMsg("Settings saved.");
