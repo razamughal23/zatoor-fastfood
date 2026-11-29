@@ -16,6 +16,11 @@ export default function ClosingPage() {
   const [countedInput, setCountedInput] = useState("");
   const [countedAccountInput, setCountedAccountInput] = useState("");
   const [savedMsg, setSavedMsg] = useState("");
+  // Delete-closing protection (same pattern as the protected
+  // invoice cancel): a confirmation modal + the login password.
+  const [deleteFor, setDeleteFor] = useState(null);
+  const [pw, setPw] = useState("");
+  const [pwErr, setPwErr] = useState("");
 
   if (!data) return <div className="loading-screen">Loading…</div>;
 
@@ -62,6 +67,34 @@ export default function ClosingPage() {
         (accountDifferencePaisa !== null
           ? ` · Account difference: ${formatRs(accountDifferencePaisa)}`
           : "")
+    );
+    refresh();
+  }
+
+  function openDelete(record) {
+    setPw("");
+    setPwErr("");
+    setDeleteFor(record);
+  }
+
+  function confirmDelete() {
+    if (!deleteFor) return;
+    // Deleting a closing needs the login password, so staff cannot
+    // remove a money record on their own.
+    if (pw !== data.settings.password) {
+      setPwErr("Wrong password — the closing was NOT deleted.");
+      return;
+    }
+    const dateStr = deleteFor.dateStr;
+    updateData((d) => {
+      // ONLY the closing record is removed. The day's invoices,
+      // expenses and floats all stay untouched — the day simply
+      // becomes un-closed and can be closed again.
+      d.closings = (d.closings || []).filter((c) => c.dateStr !== dateStr);
+    });
+    setDeleteFor(null);
+    setSavedMsg(
+      `Closing for ${dateStr} deleted — the day is open again and can be closed again.`
     );
     refresh();
   }
@@ -237,6 +270,7 @@ export default function ClosingPage() {
               <th className="num">Exp. Account</th>
               <th className="num">Counted (Acct)</th>
               <th className="num">Acct Difference</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
@@ -284,11 +318,19 @@ export default function ClosingPage() {
                     ? formatRs(c.accountDifferencePaisa)
                     : "—"}
                 </td>
+                <td className="num">
+                  <button
+                    className="btn btn-sm btn-danger"
+                    onClick={() => openDelete(c)}
+                  >
+                    Delete
+                  </button>
+                </td>
               </tr>
             ))}
             {pastClosings.length === 0 ? (
               <tr>
-                <td colSpan={11} style={{ color: "#66707f" }}>
+                <td colSpan={12} style={{ color: "#66707f" }}>
                   No closings saved yet.
                 </td>
               </tr>
@@ -296,6 +338,50 @@ export default function ClosingPage() {
           </tbody>
         </table>
       </div>
+
+      {deleteFor ? (
+        <div className="modal-overlay" onClick={() => setDeleteFor(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ marginTop: 0 }}>
+              Delete closing for {deleteFor.dateStr}?
+            </h2>
+            <p style={{ color: "#55606e", fontSize: 14 }}>
+              <strong>Warning:</strong> this deletes ONLY the saved closing
+              record for this day — its floats and counted figures. The
+              day&apos;s invoices, expenses and all other data stay{" "}
+              <strong>untouched</strong>; the day will simply become
+              un-closed and can be closed again.
+            </p>
+            <label className="field">
+              <span>Login password (required)</span>
+              <input
+                type="password"
+                value={pw}
+                onChange={(e) => setPw(e.target.value)}
+                placeholder="Enter the login password to confirm"
+                autoFocus
+              />
+            </label>
+            {pwErr ? <div className="error-box">{pwErr}</div> : null}
+            <div style={{ display: "flex", gap: 9, marginTop: 12 }}>
+              <button
+                className="btn btn-danger"
+                style={{ flex: 1 }}
+                onClick={confirmDelete}
+              >
+                Yes, Delete Closing
+              </button>
+              <button
+                className="btn"
+                style={{ flex: 1 }}
+                onClick={() => setDeleteFor(null)}
+              >
+                Keep Closing
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
