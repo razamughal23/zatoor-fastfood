@@ -887,18 +887,25 @@ table.tbl tr.clickable:hover {
 .pub-h2 { font-size: 32px; margin: 0 0 8px; letter-spacing: -0.5px; color: var(--pub-ink); }
 .pub-section-sub { color: var(--pub-muted); margin: 0 0 26px; }
 .pub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+/* Deals grid: deliberate columns so 5 deals land 3 + 2, never a
+   lone card beside a void. Cards stretch to equal height per row. */
+.pub-deals-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: stretch; }
+@media (min-width: 640px) { .pub-deals-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .pub-deals-grid { grid-template-columns: repeat(3, 1fr); } }
 .pub-card { background: var(--pub-surface); border: 1px solid var(--pub-border); border-radius: 16px; overflow: hidden; text-decoration: none; color: var(--pub-ink); box-shadow: var(--pub-shadow-sm); transition: transform 0.15s ease, box-shadow 0.15s ease; }
 .pub-card:hover { transform: translateY(-2px); box-shadow: var(--pub-shadow); }
 .pub-card-img { width: 100%; height: 150px; object-fit: cover; display: block; }
 .pub-card-body { padding: 16px 18px; }
 .pub-card-title { font-weight: 800; font-size: 17px; margin-bottom: 3px; }
 .pub-card-body p { margin: 0; color: var(--pub-muted); font-size: 13.5px; }
-.pub-deal-card { position: relative; background: var(--pub-surface); border: 1px solid var(--pub-border); border-radius: 16px; padding: 20px; color: var(--pub-ink); box-shadow: var(--pub-shadow-sm); }
-.pub-deal-badge { position: absolute; top: 14px; right: 14px; background: var(--pub-accent); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.pub-deal-card { position: relative; background: var(--pub-surface); border: 1px solid var(--pub-border); border-radius: 16px; padding: 0; overflow: hidden; color: var(--pub-ink); box-shadow: var(--pub-shadow-sm); display: flex; flex-direction: column; height: 100%; }
+.pub-deal-img { width: 100%; height: 140px; object-fit: cover; display: block; }
+.pub-deal-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+.pub-deal-badge { position: absolute; top: 14px; right: 14px; background: var(--pub-accent); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; box-shadow: var(--pub-shadow-sm); }
 .pub-deal-num { font-size: 30px; font-weight: 800; color: #ecdcbd; }
 .pub-deal-name { font-size: 21px; font-weight: 800; margin: 4px 0 6px; color: var(--pub-ink); }
 .pub-deal-desc { color: var(--pub-muted); font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
-.pub-deal-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.pub-deal-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; flex-wrap: wrap; }
 .pub-deal-price { color: var(--pub-accent); font-size: 22px; font-weight: 800; }
 .pub-deal-mini { padding: 18px 20px; }
 .pub-add-btn { background: var(--pub-accent); color: #fff; border: none; border-radius: 999px; padding: 9px 17px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.15s ease; }
@@ -941,13 +948,18 @@ table.tbl tr.clickable:hover {
 .pub-menu-section { padding-top: 38px; scroll-margin-top: 84px; }
 .pub-menu-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
 .pub-menu-head h2 { margin: 0; font-size: 28px; color: var(--pub-ink); letter-spacing: -0.4px; }
-.pub-item-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
-.pub-menu-item { display: flex; gap: 14px; background: var(--pub-surface); border: 1px solid var(--pub-border); border-radius: 16px; padding: 14px; box-shadow: var(--pub-shadow-sm); }
+.pub-item-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; align-items: stretch; }
+.pub-menu-item { display: flex; gap: 14px; background: var(--pub-surface); border: 1px solid var(--pub-border); border-radius: 16px; padding: 14px; box-shadow: var(--pub-shadow-sm); height: 100%; }
 .pub-menu-thumb { width: 84px; height: 84px; border-radius: 12px; object-fit: cover; flex: none; }
-.pub-menu-item-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; }
+.pub-menu-item-body { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: 8px; min-width: 0; }
 .pub-menu-item h3 { margin: 0 0 3px; font-size: 16.5px; color: var(--pub-ink); }
 .pub-menu-item p { margin: 0; color: var(--pub-muted); font-size: 13px; line-height: 1.45; }
-.pub-menu-item-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pub-menu-item-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
+/* Compact size/price chips (owner rule): abbreviated label + bare
+   price, one tidy wrapping row — never a run-on sentence. */
+.pub-size-bar { display: inline-flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.pub-size-seg { background: var(--pub-accent-soft); border: 1px solid #eed9b8; color: var(--pub-ink); border-radius: 999px; padding: 2px 8px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.pub-size-seg b { color: var(--pub-accent-dark); font-weight: 800; margin-right: 4px; }
 .pub-price { color: var(--pub-accent); font-weight: 800; font-size: 14.5px; }
 .pub-toppings { background: var(--pub-surface); border: 1px solid var(--pub-border); border-radius: 16px; padding: 22px; color: var(--pub-ink); box-shadow: var(--pub-shadow-sm); }
 .pub-toppings-tbl { width: 100%; border-collapse: collapse; margin-top: 8px; }

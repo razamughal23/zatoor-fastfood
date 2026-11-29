@@ -14,7 +14,7 @@ import {
 } from "../../lib/publicCart";
 import { getSavedLocation } from "../../lib/customerLocation";
 import { deliveryForLocation } from "../../lib/delivery";
-import { formatRs } from "../../lib/format";
+import { formatRs, formatSizeShort } from "../../lib/format";
 
 const DETAILS_KEY = "zatoor_customer_details";
 
@@ -121,7 +121,7 @@ export default function PublicCartPage() {
                       <div>
                         <div className="pub-cart-line-name">{l.name}</div>
                         {l.sizeName ? (
-                          <div className="pub-cart-line-size">Size: {l.sizeName}</div>
+                          <div className="pub-cart-line-size">Size: {formatSizeShort(l.sizeName)}</div>
                         ) : null}
                         <div className="pub-price">{formatRs(l.pricePaisa)} each</div>
                       </div>

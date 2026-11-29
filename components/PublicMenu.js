@@ -9,16 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import AddToCartButton from "./AddToCartButton";
 import { docToPublicMenu } from "../lib/menuDoc";
 import { SITE } from "../lib/publicSite";
-import { formatRs } from "../lib/format";
-
-function priceText(item) {
-  if (item.sizes && item.sizes.length) {
-    return item.sizes
-      .map((s) => `${s.name} ${formatRs(s.pricePaisa)}`)
-      .join(" · ");
-  }
-  return formatRs(item.pricePaisa);
-}
+import { formatRs, formatRsPlain, formatSizeShort } from "../lib/format";
 
 export default function PublicMenu({ categories, deals, toppings }) {
   const [query, setQuery] = useState("");
@@ -57,6 +48,27 @@ export default function PublicMenu({ categories, deals, toppings }) {
   );
   const menuCats = liveMenu ? liveMenu.categories : categories;
   const menuDeals = liveMenu ? liveMenu.deals : deals;
+
+  /* Deal-card anchor photo: the deal's first component item's photo
+     (menu items carry their category photo). Falls back to the hero
+     photo so a deal card never renders imageless. */
+  const itemImageByName = useMemo(() => {
+    const m = new Map();
+    for (const c of menuCats)
+      for (const i of c.items)
+        if (i.image && !m.has(i.name.toLowerCase()))
+          m.set(i.name.toLowerCase(), i.image);
+    return m;
+  }, [menuCats]);
+  const dealImage = (deal) => {
+    for (const comp of deal.components || []) {
+      const img = itemImageByName.get(
+        String(comp.itemName || comp.name || "").toLowerCase()
+      );
+      if (img) return img;
+    }
+    return "/images/hero.jpg";
+  };
 
   const visibleCats = useMemo(() => {
     if (!q) return menuCats;
@@ -141,26 +153,34 @@ export default function PublicMenu({ categories, deals, toppings }) {
               <h2>Deals</h2>
             </div>
           </div>
-          <div className="pub-grid">
+          <div className="pub-deals-grid">
             {visibleDeals.map((deal) => (
               <div key={deal.id} className="pub-deal-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="pub-deal-img"
+                  src={dealImage(deal)}
+                  alt={deal.name}
+                />
                 {deal.badge ? (
                   <span className="pub-deal-badge">{deal.badge}</span>
                 ) : deal.popular ? (
                   <span className="pub-deal-badge">Popular</span>
                 ) : null}
-                <div className="pub-deal-name">{deal.name}</div>
-                <p className="pub-deal-desc">{deal.description}</p>
-                <div className="pub-deal-foot">
-                  <span className="pub-deal-price">
-                    {formatRs(deal.pricePaisa)}
-                  </span>
-                  <AddToCartButton
-                    name={deal.name}
-                    pricePaisa={deal.pricePaisa}
-                    image={null}
-                    lineKey={`deal:${deal.id}`}
-                  />
+                <div className="pub-deal-body">
+                  <div className="pub-deal-name">{deal.name}</div>
+                  <p className="pub-deal-desc">{deal.description}</p>
+                  <div className="pub-deal-foot">
+                    <span className="pub-deal-price">
+                      {formatRs(deal.pricePaisa)}
+                    </span>
+                    <AddToCartButton
+                      name={deal.name}
+                      pricePaisa={deal.pricePaisa}
+                      image={null}
+                      lineKey={`deal:${deal.id}`}
+                    />
+                  </div>
                 </div>
               </div>
             ))}
@@ -179,7 +199,7 @@ export default function PublicMenu({ categories, deals, toppings }) {
               <h2>{cat.title}</h2>
             </div>
             <a
-              className="pub-btn pub-btn-whatsapp"
+              className="pub-btn pub-btn-primary"
               href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
                 `Hi ${SITE.name}! I want to order: ${cat.title}`
               )}`}
@@ -206,7 +226,21 @@ export default function PublicMenu({ categories, deals, toppings }) {
                     {item.desc ? <p>{item.desc}</p> : null}
                   </div>
                   <div className="pub-menu-item-foot">
-                    <span className="pub-price">{priceText(item)}</span>
+                    {item.sizes && item.sizes.length ? (
+                      <span className="pub-size-bar">
+                        {item.sizes.map((s) => (
+                          <span key={s.name} className="pub-size-seg">
+                            <b>{formatSizeShort(s.name)}</b>
+                            {" "}
+                            {formatRsPlain(s.pricePaisa)}
+                          </span>
+                        ))}
+                      </span>
+                    ) : (
+                      <span className="pub-price">
+                        {formatRs(item.pricePaisa)}
+                      </span>
+                    )}
                     <AddToCartButton
                       name={item.name}
                       pricePaisa={item.pricePaisa}
