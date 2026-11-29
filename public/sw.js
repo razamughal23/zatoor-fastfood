@@ -9,7 +9,7 @@
 //  - The app's data lives in localStorage, not in HTTP responses, so the SW
 //    never touches it. Non-GET requests always go to the network.
 // Bump CACHE whenever this file changes meaningfully.
-const CACHE = 'zatoor-shell-v2';
+const CACHE = 'zatoor-shell-v4';
 const PRECACHE = ['/login', '/manifest.webmanifest', '/logo.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {

@@ -27,6 +27,8 @@ export default function OrderPage() {
   const [payment, setPayment] = useState("Cash");
   const [printJob, setPrintJob] = useState(null);
   const [savedMsg, setSavedMsg] = useState("");
+  // Item with sizes waiting for a size choice (size picker popup).
+  const [sizePick, setSizePick] = useState(null);
 
   const taxPercent = data ? data.settings.taxPercent : 0;
 
@@ -60,6 +62,12 @@ export default function OrderPage() {
   );
 
   function addToCart(item) {
+    // Sized items ask for the size first (popup); the cart line then
+    // carries the size name + that size's price.
+    if (item.sizes && item.sizes.length) {
+      setSizePick(item);
+      return;
+    }
     setSavedMsg("");
     setCart((prev) => {
       const existing = prev.find((l) => l.itemId === item.id);
@@ -76,6 +84,69 @@ export default function OrderPage() {
           pricePaisa: item.pricePaisa,
           qty: 1,
           note: "",
+        },
+      ];
+    });
+  }
+
+  function addSizedToCart(item, size) {
+    setSavedMsg("");
+    const lineId = item.id + "::" + size.name;
+    setCart((prev) => {
+      const existing = prev.find((l) => l.itemId === lineId);
+      if (existing) {
+        return prev.map((l) =>
+          l.itemId === lineId ? { ...l, qty: l.qty + 1 } : l
+        );
+      }
+      return [
+        ...prev,
+        {
+          itemId: lineId,
+          baseItemId: item.id,
+          name: `${item.name} (${size.name})`,
+          sizeName: size.name,
+          pricePaisa: size.pricePaisa,
+          qty: 1,
+          note: "",
+        },
+      ];
+    });
+    setSizePick(null);
+  }
+
+  function addDealToCart(deal) {
+    setSavedMsg("");
+    // Snapshot the components NOW (names + qtys): the saved invoice
+    // must print correctly even if a component item is later renamed
+    // or deleted from the menu.
+    const components = (deal.components || []).map((c) => {
+      const item = data.items.find((i) => i.id === c.itemId);
+      return {
+        itemId: c.itemId,
+        name: c.name || (item ? item.name : "Item"),
+        qty: c.qty,
+      };
+    });
+    const lineId = "deal:" + deal.id;
+    setCart((prev) => {
+      const existing = prev.find((l) => l.itemId === lineId);
+      if (existing) {
+        return prev.map((l) =>
+          l.itemId === lineId ? { ...l, qty: l.qty + 1 } : l
+        );
+      }
+      return [
+        ...prev,
+        {
+          itemId: lineId,
+          dealId: deal.id,
+          isDeal: true,
+          name: deal.name,
+          pricePaisa: deal.pricePaisa,
+          qty: 1,
+          note: "",
+          components,
         },
       ];
     });
@@ -168,27 +239,81 @@ export default function OrderPage() {
                 {c.name}
               </button>
             ))}
+            <button
+              className={"cat-tab" + (activeCat === "deals" ? " active" : "")}
+              onClick={() => setActiveCat("deals")}
+            >
+              🎁 Deals
+            </button>
           </div>
 
-          <div className="items-grid">
-            {visibleItems.map((item) => (
-              <button
-                key={item.id}
-                className="item-card"
-                onClick={() => addToCart(item)}
-              >
-                <span className="item-name">{item.name}</span>
-                <span className="item-price">
-                  {formatRs(item.pricePaisa)}
-                </span>
-              </button>
-            ))}
-            {visibleItems.length === 0 ? (
-              <p style={{ color: "#66707f" }}>
-                No items available in this category.
-              </p>
-            ) : null}
-          </div>
+          {activeCat === "deals" ? (
+            <div className="items-grid">
+              {(data.deals || []).map((deal) => (
+                <button
+                  key={deal.id}
+                  className="item-card deal-card"
+                  onClick={() => addDealToCart(deal)}
+                >
+                  <span className="item-name">🎁 {deal.name}</span>
+                  <span className="item-sub">
+                    {(deal.components || [])
+                      .map((c) => {
+                        const item = data.items.find(
+                          (i) => i.id === c.itemId
+                        );
+                        return `${c.qty}× ${
+                          c.name || (item ? item.name : "Item")
+                        }`;
+                      })
+                      .join(", ")}
+                  </span>
+                  <span className="item-price">
+                    {formatRs(deal.pricePaisa)}
+                  </span>
+                </button>
+              ))}
+              {(data.deals || []).length === 0 ? (
+                <p style={{ color: "#66707f" }}>
+                  No deals yet — create one from the Inventory page (Add Deal).
+                </p>
+              ) : null}
+            </div>
+          ) : (
+            <div className="items-grid">
+              {visibleItems.map((item) => (
+                <button
+                  key={item.id}
+                  className="item-card"
+                  onClick={() => addToCart(item)}
+                >
+                  <span className="item-name">{item.name}</span>
+                  {item.sizes && item.sizes.length ? (
+                    <>
+                      <span className="item-sub">
+                        {item.sizes.length} sizes — tap to choose
+                      </span>
+                      <span className="item-price">
+                        from{" "}
+                        {formatRs(
+                          Math.min(...item.sizes.map((s) => s.pricePaisa))
+                        )}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="item-price">
+                      {formatRs(item.pricePaisa)}
+                    </span>
+                  )}
+                </button>
+              ))}
+              {visibleItems.length === 0 ? (
+                <p style={{ color: "#66707f" }}>
+                  No items available in this category.
+                </p>
+              ) : null}
+            </div>
+          )}
         </div>
 
         <div className="bill-panel">
@@ -299,6 +424,19 @@ export default function OrderPage() {
                       ✕
                     </button>
                   </div>
+                  {l.isDeal && l.components && l.components.length > 0 ? (
+                    <div
+                      style={{
+                        color: "#66707f",
+                        fontSize: 12.5,
+                        marginTop: 4,
+                      }}
+                    >
+                      {l.components
+                        .map((c) => `${c.qty}× ${c.name}`)
+                        .join(", ")}
+                    </div>
+                  ) : null}
                   <input
                     className="note-input"
                     value={l.note}
@@ -394,6 +532,36 @@ export default function OrderPage() {
           </div>
         </div>
       </div>
+
+      {sizePick ? (
+        <div className="modal-overlay" onClick={() => setSizePick(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ marginTop: 0 }}>{sizePick.name}</h2>
+            <p style={{ color: "#66707f", marginTop: 0 }}>Choose a size</p>
+            <div className="deal-pick-list" style={{ maxHeight: "none" }}>
+              {sizePick.sizes.map((s) => (
+                <button
+                  key={s.name}
+                  type="button"
+                  className="deal-pick-row size-pick-btn"
+                  onClick={() => addSizedToCart(sizePick, s)}
+                >
+                  <span className="deal-pick-name">{s.name}</span>
+                  <span className="deal-pick-price">
+                    {formatRs(s.pricePaisa)}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <button
+              className="btn btn-block"
+              onClick={() => setSizePick(null)}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       <div className="receipt-print-wrap" id="print-receipt">
         {printJob &&

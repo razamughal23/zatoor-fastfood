@@ -7,7 +7,15 @@ export default function Kot({ invoice, settings }) {
   if (!invoice) return null;
   const s = settings || {};
   const when = new Date(invoice.createdAt);
-  const totalQty = invoice.lines.reduce((sum, l) => sum + l.qty, 0);
+  // A deal counts as its component items for the kitchen's total.
+  const totalQty = invoice.lines.reduce(
+    (sum, l) =>
+      sum +
+      (l.isDeal && l.components
+        ? l.components.reduce((s, c) => s + c.qty, 0) * l.qty
+        : l.qty),
+    0
+  );
 
   return (
     <div className="receipt">
@@ -46,6 +54,15 @@ export default function Kot({ invoice, settings }) {
               {l.qty} x {l.name}
             </span>
           </div>
+          {l.isDeal && l.components
+            ? l.components.map((c, ci) => (
+                <div key={ci} className="receipt-row receipt-indent">
+                  <span>
+                    - {c.qty * l.qty} x {c.name}
+                  </span>
+                </div>
+              ))
+            : null}
           {l.note ? (
             <div className="receipt-bold">** {l.note} **</div>
           ) : null}

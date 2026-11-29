@@ -61,6 +61,19 @@ export default function Receipt({ invoice, settings }) {
             </span>
             <span></span>
           </div>
+          {l.isDeal && l.components
+            ? l.components.map((c, ci) => (
+                <div
+                  key={ci}
+                  className="receipt-row receipt-muted receipt-indent"
+                >
+                  <span>
+                    - {c.qty * l.qty} x {c.name}
+                  </span>
+                  <span></span>
+                </div>
+              ))
+            : null}
           {l.note ? (
             <div className="receipt-muted">Note: {l.note}</div>
           ) : null}

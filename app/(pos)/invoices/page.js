@@ -218,6 +218,13 @@ export default function InvoicesPage() {
                 <tr key={idx}>
                   <td>
                     {l.name}
+                    {l.isDeal && l.components ? (
+                      <div style={{ color: "#66707f", fontSize: 12 }}>
+                        {l.components
+                          .map((c) => `${c.qty}× ${c.name}`)
+                          .join(", ")}
+                      </div>
+                    ) : null}
                     {l.note ? (
                       <div style={{ color: "#66707f", fontSize: 12 }}>
                         Note: {l.note}

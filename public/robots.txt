@@ -1,3 +1,16 @@
-# Private staff POS — no search engine may crawl or index this site.
+# Public pages (/ and /menu) are indexable; every staff POS page is not.
 User-agent: *
-Disallow: /
+Allow: /
+Allow: /menu
+Disallow: /login
+Disallow: /dashboard
+Disallow: /order
+Disallow: /invoices
+Disallow: /inventory
+Disallow: /expenses
+Disallow: /closing
+Disallow: /reports
+Disallow: /settings
+Disallow: /cart
+
+Sitemap: https://zatoor-fastfood.vercel.app/sitemap.xml
