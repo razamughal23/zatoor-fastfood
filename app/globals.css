@@ -412,12 +412,15 @@ table.tbl tr.clickable:hover {
   }
 }
 .cat-tab {
-  border: 1px solid #c9d1dd;
+  border: 1px solid #e8590c;
   background: #fff;
   padding: 9px 16px;
   border-radius: 999px;
   font-weight: 600;
   font-size: 14px;
+}
+.cat-tab:hover {
+  box-shadow: 0 3px 12px rgba(232, 89, 12, 0.14);
 }
 .cat-tab.active {
   background: #171c28;
@@ -431,7 +434,7 @@ table.tbl tr.clickable:hover {
 }
 .item-card {
   background: #fff;
-  border: 1px solid #e1e6ee;
+  border: 1px solid #e8590c;
   border-radius: 12px;
   padding: 14px 13px;
   text-align: left;
@@ -443,7 +446,6 @@ table.tbl tr.clickable:hover {
   gap: 8px;
 }
 .item-card:hover {
-  border-color: #e8590c;
   box-shadow: 0 3px 12px rgba(232, 89, 12, 0.14);
 }
 .item-card .item-name {
@@ -1013,3 +1015,49 @@ table.tbl tr.clickable:hover {
 .inv-boxed table.tbl tbody td { background: #fbfcfe; border-top: 1px solid #d3dae4; border-bottom: 1px solid #d3dae4; padding-top: 10px; padding-bottom: 10px; }
 .inv-boxed table.tbl tbody td:first-child { border-left: 1px solid #d3dae4; border-radius: 10px 0 0 10px; }
 .inv-boxed table.tbl tbody td:last-child { border-right: 1px solid #d3dae4; border-radius: 0 10px 10px 0; }
+
+/* ============ Inventory: categories grid (responsive cards) ============ */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (max-width: 700px) {
+  .cat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.cat-card {
+  background: #fbfcfe;
+  border: 1px solid #d3dae4;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.cat-card-name {
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+.cat-card-count {
+  color: #66707f;
+  font-weight: 400;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.cat-card-actions {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.cat-card input {
+  width: 100%;
+}

@@ -438,64 +438,69 @@ export default function MenuPage() {
             + Add Category
           </button>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
+        <div className="cat-grid">
           {data.categories.map((c) => (
-            <div key={c.id} className="row-flex">
+            <div key={c.id} className="cat-card">
               {editingCatId === c.id ? (
                 <>
                   <input
                     value={editingCatName}
                     onChange={(e) => setEditingCatName(e.target.value)}
                     autoFocus
-                    style={{ minWidth: 220 }}
                     onKeyDown={(e) =>
                       e.key === "Enter" && renameCategory(c.id)
                     }
                   />
-                  <button
-                    className="btn btn-sm btn-primary"
-                    onClick={() => renameCategory(c.id)}
-                  >
-                    Save
-                  </button>
-                  <button
-                    className="btn btn-sm"
-                    onClick={() => setEditingCatId(null)}
-                  >
-                    Cancel
-                  </button>
+                  <div className="cat-card-actions">
+                    <button
+                      className="btn btn-sm btn-primary"
+                      onClick={() => renameCategory(c.id)}
+                    >
+                      Save
+                    </button>
+                    <button
+                      className="btn btn-sm"
+                      onClick={() => setEditingCatId(null)}
+                    >
+                      Cancel
+                    </button>
+                  </div>
                 </>
               ) : (
                 <>
-                  <span style={{ fontWeight: 600, minWidth: 220 }}>
-                    {c.name}
-                    <span style={{ color: "#66707f", fontWeight: 400 }}>
-                      {" "}
-                      ({data.items.filter((i) => i.categoryId === c.id).length}{" "}
+                  <div className="cat-card-name">
+                    {c.name}{" "}
+                    <span className="cat-card-count">
+                      (
+                      {data.items.filter((i) => i.categoryId === c.id).length}{" "}
                       items)
                     </span>
-                  </span>
-                  <button
-                    className="btn btn-sm"
-                    onClick={() => {
-                      setEditingCatId(c.id);
-                      setEditingCatName(c.name);
-                    }}
-                  >
-                    Rename
-                  </button>
-                  <button
-                    className="btn btn-sm btn-danger"
-                    onClick={() => deleteCategory(c)}
-                  >
-                    Delete
-                  </button>
+                  </div>
+                  <div className="cat-card-actions">
+                    <button
+                      className="btn btn-sm"
+                      onClick={() => {
+                        setEditingCatId(c.id);
+                        setEditingCatName(c.name);
+                      }}
+                    >
+                      Rename
+                    </button>
+                    <button
+                      className="btn btn-sm btn-danger"
+                      onClick={() => deleteCategory(c)}
+                    >
+                      Delete
+                    </button>
+                  </div>
                 </>
               )}
             </div>
           ))}
           {data.categories.length === 0 ? (
-            <p style={{ color: "#66707f" }}>No categories yet.</p>
+            <p style={{ color: "#66707f", gridColumn: "1 / -1" }}>
+              No categories yet.
+            </p>
           ) : null}
         </div>
       </div>
