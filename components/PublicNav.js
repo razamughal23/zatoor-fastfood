@@ -22,9 +22,6 @@ export default function PublicNav() {
             🛒 Cart
             {count > 0 ? <span className="pub-cart-badge">{count}</span> : null}
           </Link>
-          <Link href="/login" className="pub-staff-link">
-            Staff Login
-          </Link>
         </nav>
       </div>
     </header>
