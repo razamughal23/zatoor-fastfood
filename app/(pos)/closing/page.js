@@ -330,13 +330,19 @@ export default function ClosingPage() {
         </div>
 
         <div style={{ marginTop: 16 }}>
+          {shiftView && countedPaisa === null ? (
+            <div className="info-box" style={{ marginBottom: 10 }}>
+              Shift close karne ke liye pehle upar Actual Counted Cash
+              likhein — phir ye button active hoga.
+            </div>
+          ) : null}
           {shiftView ? (
             <button
               className="btn btn-green btn-lg"
               disabled={countedPaisa === null}
               onClick={endShiftNow}
             >
-              🔒 End Shift &amp; Save Closing
+              🔒 Shift Close — End Shift &amp; Save Closing
             </button>
           ) : (
             <button

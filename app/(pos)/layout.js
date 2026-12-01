@@ -147,6 +147,15 @@ export default function PosLayout({ children }) {
               })}
             </div>
           ) : null}
+          {openShift ? (
+            <Link
+              href="/closing"
+              className="btn btn-green btn-block"
+              style={{ marginTop: 8, textAlign: "center" }}
+            >
+              🔒 Close Shift
+            </Link>
+          ) : null}
         </div>
         <nav>
           {NAV.map((n) => (

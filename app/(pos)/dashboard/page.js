@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   usePosData,
   updateData,
@@ -86,6 +87,14 @@ export default function DashboardPage() {
           selling. Showing calendar day {today} below.
         </p>
       )}
+
+      {shift ? (
+        <div style={{ marginBottom: 16 }}>
+          <Link href="/closing" className="btn btn-green btn-lg">
+            🔒 Close Shift
+          </Link>
+        </div>
+      ) : null}
 
       <div className="cards-grid">
         <div className="stat-card accent">
