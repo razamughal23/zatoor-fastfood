@@ -1,18 +1,34 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   usePosData,
   updateData,
   todayStr,
   daySummary,
+  getOpenShift,
+  shiftSummary,
+  applyEndShift,
   formatRs,
   rsToPaisa,
 } from "../../../lib/store";
 
+function fmtTime(ms) {
+  if (!ms) return "—";
+  return new Date(ms).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit",
+  });
+}
+
 export default function ClosingPage() {
   const { data, refresh } = usePosData();
+  const router = useRouter();
   const [date, setDate] = useState(todayStr());
+  const [legacyMode, setLegacyMode] = useState(false);
   const [countedInput, setCountedInput] = useState("");
   const [countedAccountInput, setCountedAccountInput] = useState("");
   const [savedMsg, setSavedMsg] = useState("");
@@ -24,14 +40,19 @@ export default function ClosingPage() {
 
   if (!data) return <div className="loading-screen">Loading…</div>;
 
-  const s = daySummary(data, date);
+  const openShift = getOpenShift(data);
+  const shiftView = !!openShift && !legacyMode;
+  // Shift view tallies the OPEN SHIFT (business date, incl. after
+  // midnight); legacy view keeps the old per-calendar-date closing.
+  const s = shiftView
+    ? shiftSummary(data, openShift)
+    : daySummary(data, date);
+  const viewDate = shiftView ? openShift.businessDate : date;
+
   const countedPaisa =
     countedInput === "" ? null : rsToPaisa(countedInput);
   const differencePaisa =
     countedPaisa === null ? null : s.expectedCashPaisa - countedPaisa;
-  // Account side mirrors the drawer side: counted is optional (the
-  // account balance is checked in the banking app, not counted by
-  // hand), but when it is entered the difference works the same way.
   const countedAccountPaisa =
     countedAccountInput === "" ? null : rsToPaisa(countedAccountInput);
   const accountDifferencePaisa =
@@ -39,9 +60,11 @@ export default function ClosingPage() {
       ? null
       : s.expectedAccountPaisa - countedAccountPaisa;
 
-  const alreadyClosed = (data.closings || []).find((c) => c.dateStr === date);
+  const alreadyClosed = (data.closings || []).find(
+    (c) => c.dateStr === viewDate
+  );
 
-  function saveClosing() {
+  function saveLegacyClosing() {
     if (countedPaisa === null) return;
     const record = {
       dateStr: date,
@@ -71,6 +94,27 @@ export default function ClosingPage() {
     refresh();
   }
 
+  function endShiftNow() {
+    if (countedPaisa === null || !openShift) return;
+    let record = null;
+    updateData((d) => {
+      record = applyEndShift(d, { countedPaisa, countedAccountPaisa });
+    });
+    if (!record) return;
+    setSavedMsg(
+      `Shift ended for ${record.dateStr}. Drawer difference: ${formatRs(record.differencePaisa)}` +
+        (record.accountDifferencePaisa !== null
+          ? ` · Account difference: ${formatRs(record.accountDifferencePaisa)}`
+          : "")
+    );
+    setCountedInput("");
+    setCountedAccountInput("");
+    refresh();
+    // Move to the Dashboard — navigation makes the layout re-check
+    // and show the Start Shift popup for the next shift.
+    router.push("/dashboard");
+  }
+
   function openDelete(record) {
     setPw("");
     setPwErr("");
@@ -85,53 +129,95 @@ export default function ClosingPage() {
       setPwErr("Wrong password — the closing was NOT deleted.");
       return;
     }
-    const dateStr = deleteFor.dateStr;
+    const target = deleteFor;
     updateData((d) => {
-      // ONLY the closing record is removed. The day's invoices,
-      // expenses and floats all stay untouched — the day simply
-      // becomes un-closed and can be closed again.
-      d.closings = (d.closings || []).filter((c) => c.dateStr !== dateStr);
+      // ONLY the closing record is removed. Invoices, expenses and
+      // floats stay untouched — the day/shift becomes un-closed.
+      d.closings = (d.closings || []).filter((c) =>
+        target.shiftId ? c.shiftId !== target.shiftId : c.dateStr !== target.dateStr
+      );
+      // If this closing had ended a shift, reopen that shift so it
+      // can be closed again (old "day becomes un-closed" semantics).
+      const shift = (d.shifts || []).find((sh) =>
+        target.shiftId
+          ? sh.id === target.shiftId
+          : sh.businessDate === target.dateStr && sh.status === "closed"
+      );
+      if (shift && shift.status === "closed") {
+        shift.status = "open";
+        shift.endedAt = null;
+        shift.countedPaisa = null;
+        shift.countedAccountPaisa = null;
+        shift.differencePaisa = null;
+        shift.accountDifferencePaisa = null;
+      }
     });
     setDeleteFor(null);
     setSavedMsg(
-      `Closing for ${dateStr} deleted — the day is open again and can be closed again.`
+      `Closing for ${target.dateStr} deleted — it is open again and can be closed again.`
     );
     refresh();
   }
 
-  const pastClosings = [...(data.closings || [])].sort((a, b) =>
-    b.dateStr.localeCompare(a.dateStr)
+  const pastClosings = [...(data.closings || [])].sort(
+    (a, b) =>
+      (b.endedAt || b.closedAt || 0) - (a.endedAt || a.closedAt || 0) ||
+      b.dateStr.localeCompare(a.dateStr)
   );
 
   return (
     <div>
-      <h1 className="page-title">Daily Closing</h1>
+      <h1 className="page-title">Shift Closing</h1>
       <p className="page-sub">
-        Count the cash in the drawer at the end of the day and tally it
-        against the system.
+        Count the cash in the drawer at the end of the shift and tally
+        it against the system. A shift runs 3 PM to 4 AM — sales after
+        midnight still belong to this shift.
       </p>
       {savedMsg ? <div className="info-box">✅ {savedMsg}</div> : null}
 
       <div className="panel">
-        <div className="row-flex" style={{ marginBottom: 14 }}>
-          <span style={{ fontWeight: 600 }}>Date</span>
-          <input
-            type="date"
-            value={date}
-            onChange={(e) => {
-              setDate(e.target.value);
-              setCountedInput("");
-              setCountedAccountInput("");
-              setSavedMsg("");
-            }}
-          />
-          {alreadyClosed ? (
-            <span className="badge badge-grey">
-              Closing already saved for this date — saving again will update
-              it
+        {shiftView ? (
+          <div className="row-flex" style={{ marginBottom: 14 }}>
+            <span className="badge badge-green">
+              🟢 Open Shift — {openShift.businessDate} · Started{" "}
+              {fmtTime(openShift.startedAt)}
             </span>
-          ) : null}
-        </div>
+            <button
+              className="btn btn-sm"
+              onClick={() => setLegacyMode(true)}
+            >
+              View / close a past date instead
+            </button>
+          </div>
+        ) : (
+          <div className="row-flex" style={{ marginBottom: 14 }}>
+            <span style={{ fontWeight: 600 }}>Date</span>
+            <input
+              type="date"
+              value={date}
+              onChange={(e) => {
+                setDate(e.target.value);
+                setCountedInput("");
+                setCountedAccountInput("");
+                setSavedMsg("");
+              }}
+            />
+            {openShift ? (
+              <button
+                className="btn btn-sm"
+                onClick={() => setLegacyMode(false)}
+              >
+                Back to current shift ({openShift.businessDate})
+              </button>
+            ) : null}
+            {alreadyClosed ? (
+              <span className="badge badge-grey">
+                Closing already saved for this date — saving again will
+                update it
+              </span>
+            ) : null}
+          </div>
+        )}
 
         <div className="cards-grid">
           <div className="stat-card">
@@ -244,13 +330,23 @@ export default function ClosingPage() {
         </div>
 
         <div style={{ marginTop: 16 }}>
-          <button
-            className="btn btn-green btn-lg"
-            disabled={countedPaisa === null}
-            onClick={saveClosing}
-          >
-            🔒 Save Closing
-          </button>
+          {shiftView ? (
+            <button
+              className="btn btn-green btn-lg"
+              disabled={countedPaisa === null}
+              onClick={endShiftNow}
+            >
+              🔒 End Shift &amp; Save Closing
+            </button>
+          ) : (
+            <button
+              className="btn btn-green btn-lg"
+              disabled={countedPaisa === null}
+              onClick={saveLegacyClosing}
+            >
+              🔒 Save Closing
+            </button>
+          )}
         </div>
       </div>
 
@@ -260,6 +356,8 @@ export default function ClosingPage() {
           <thead>
             <tr>
               <th>Date</th>
+              <th>Started</th>
+              <th>Ended</th>
               <th className="num">Opening</th>
               <th className="num">Cash Sales</th>
               <th className="num">Expenses</th>
@@ -275,8 +373,10 @@ export default function ClosingPage() {
           </thead>
           <tbody>
             {pastClosings.map((c) => (
-              <tr key={c.dateStr}>
+              <tr key={(c.shiftId || "") + c.dateStr + (c.closedAt || "")}>
                 <td style={{ fontWeight: 600 }}>{c.dateStr}</td>
+                <td>{fmtTime(c.startedAt)}</td>
+                <td>{fmtTime(c.endedAt || c.closedAt)}</td>
                 <td className="num">{formatRs(c.openingCashPaisa)}</td>
                 <td className="num">{formatRs(c.cashSalesPaisa)}</td>
                 <td className="num">{formatRs(c.expensesPaisa)}</td>
@@ -330,7 +430,7 @@ export default function ClosingPage() {
             ))}
             {pastClosings.length === 0 ? (
               <tr>
-                <td colSpan={12} style={{ color: "#66707f" }}>
+                <td colSpan={14} style={{ color: "#66707f" }}>
                   No closings saved yet.
                 </td>
               </tr>
@@ -346,11 +446,13 @@ export default function ClosingPage() {
               Delete closing for {deleteFor.dateStr}?
             </h2>
             <p style={{ color: "#55606e", fontSize: 14 }}>
-              <strong>Warning:</strong> this deletes ONLY the saved closing
-              record for this day — its floats and counted figures. The
-              day&apos;s invoices, expenses and all other data stay{" "}
-              <strong>untouched</strong>; the day will simply become
-              un-closed and can be closed again.
+              <strong>Warning:</strong> this deletes ONLY the saved
+              closing record for this day — its floats and counted
+              figures. The day&apos;s invoices, expenses and all other
+              data stay <strong>untouched</strong>
+              {deleteFor.shiftId
+                ? "; the shift that this closing ended will be reopened so it can be closed again."
+                : "; the day will simply become un-closed and can be closed again."}
             </p>
             <label className="field">
               <span>Login password (required)</span>

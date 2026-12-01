@@ -6,6 +6,8 @@ import {
   updateData,
   todayStr,
   daySummary,
+  getOpenShift,
+  shiftSummary,
   formatRs,
   rsToPaisa,
 } from "../../../lib/store";
@@ -20,17 +22,25 @@ export default function DashboardPage() {
   if (!data) return <div className="loading-screen">Loading…</div>;
 
   const today = todayStr();
-  const s = daySummary(data, today);
+  // With an open shift, the Dashboard shows THE SHIFT (3 PM–4 AM
+  // business day), not the calendar day — after midnight the calendar
+  // flips but the shift, and its totals, carry on. Without a shift it
+  // falls back to the legacy calendar-day view.
+  const shift = getOpenShift(data);
+  const s = shift ? shiftSummary(data, shift) : daySummary(data, today);
+  const floatDate = shift ? shift.businessDate : today;
+  const rolledOver = shift && shift.businessDate !== today;
 
-  // Both floats live side by side in dayInfo[today] — each saver
-  // merges into the existing record so setting one never wipes
-  // the other.
+  // Floats live on the open shift (and mirror into dayInfo for legacy
+  // views); each saver merges so setting one never wipes the other.
   function saveOpening() {
     const paisa = rsToPaisa(openingInput);
     updateData((d) => {
+      const open = getOpenShift(d);
+      if (open) open.openingCashPaisa = paisa;
       if (!d.dayInfo) d.dayInfo = {};
-      d.dayInfo[today] = {
-        ...(d.dayInfo[today] || {}),
+      d.dayInfo[floatDate] = {
+        ...(d.dayInfo[floatDate] || {}),
         openingCashPaisa: paisa,
       };
     });
@@ -41,9 +51,11 @@ export default function DashboardPage() {
   function saveAccountOpening() {
     const paisa = rsToPaisa(accountInput);
     updateData((d) => {
+      const open = getOpenShift(d);
+      if (open) open.openingAccountPaisa = paisa;
       if (!d.dayInfo) d.dayInfo = {};
-      d.dayInfo[today] = {
-        ...(d.dayInfo[today] || {}),
+      d.dayInfo[floatDate] = {
+        ...(d.dayInfo[floatDate] || {}),
         openingAccountPaisa: paisa,
       };
     });
@@ -54,41 +66,52 @@ export default function DashboardPage() {
   return (
     <div>
       <h1 className="page-title">Dashboard</h1>
-      <p className="page-sub">
-        Today —{" "}
-        {new Date().toLocaleDateString("en-GB", {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        })}
-      </p>
+      {shift ? (
+        <p className="page-sub">
+          Current Shift — {shift.businessDate} · Started{" "}
+          {new Date(shift.startedAt).toLocaleString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            hour: "numeric",
+            minute: "2-digit",
+          })}
+          {rolledOver
+            ? ` · 🌙 Past midnight — this shift still counts as ${shift.businessDate}`
+            : ""}
+        </p>
+      ) : (
+        <p className="page-sub">
+          No shift is open — start a shift from the popup to begin
+          selling. Showing calendar day {today} below.
+        </p>
+      )}
 
       <div className="cards-grid">
         <div className="stat-card accent">
-          <div className="stat-label">Total Sale (Today)</div>
+          <div className="stat-label">Total Sale (This Shift)</div>
           <div className="stat-value">{formatRs(s.totalSalePaisa)}</div>
           <div className="stat-note">{s.bills} bills</div>
         </div>
         <div className="stat-card">
           <div className="stat-label">Cash in Hand</div>
           <div className="stat-value">{formatRs(s.cashPaisa)}</div>
-          <div className="stat-note">Cash bills today</div>
+          <div className="stat-note">Cash bills this shift</div>
         </div>
         <div className="stat-card">
           <div className="stat-label">Online</div>
           <div className="stat-value">{formatRs(s.onlinePaisa)}</div>
-          <div className="stat-note">Online payments today</div>
+          <div className="stat-note">Online payments this shift</div>
         </div>
         <div className="stat-card">
           <div className="stat-label">Number of Bills</div>
           <div className="stat-value">{s.bills}</div>
           <div className="stat-note">
-            {s.cancelledCount} cancelled today
+            {s.cancelledCount} cancelled this shift
           </div>
         </div>
         <div className="stat-card">
-          <div className="stat-label">Expenses (Today)</div>
+          <div className="stat-label">Expenses (This Shift)</div>
           <div className="stat-value">{formatRs(s.expensesPaisa)}</div>
           <div className="stat-note">Recorded in Expenses tab</div>
         </div>
@@ -151,7 +174,7 @@ export default function DashboardPage() {
               {s.openingCashPaisa ? "Edit" : "Set Opening Cash"}
             </button>
             <span style={{ color: "#66707f", fontSize: 13 }}>
-              Cash that was in the drawer when the day started.
+              Cash that was in the drawer when the shift started.
             </span>
           </div>
         )}
@@ -200,7 +223,7 @@ export default function DashboardPage() {
               {s.openingAccountPaisa ? "Edit" : "Set Account Float"}
             </button>
             <span style={{ color: "#66707f", fontSize: 13 }}>
-              Money in the online / bank account when the day started.
+              Money in the online / bank account when the shift started.
               Online payments add to this.
             </span>
           </div>

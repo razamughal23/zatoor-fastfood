@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   usePosData,
   updateData,
   todayStr,
+  getOpenShift,
   formatRs,
   searchInvoices,
 } from "../../../lib/store";
@@ -33,6 +34,18 @@ export default function InvoicesPage() {
   const [note, setNote] = useState("");
   const [pw, setPw] = useState("");
   const [pwErr, setPwErr] = useState("");
+
+  // Default the date filter to the OPEN SHIFT's business date, so
+  // after midnight the shift's bills (stamped with that date) are
+  // what shows — not an empty new calendar day.
+  const dateInitRef = useRef(false);
+  useEffect(() => {
+    if (data && !dateInitRef.current) {
+      dateInitRef.current = true;
+      const shift = getOpenShift(data);
+      if (shift) setDateFilter(shift.businessDate);
+    }
+  }, [data]);
 
   useEffect(() => {
     if (printJob) {

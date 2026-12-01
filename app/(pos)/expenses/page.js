@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   usePosData,
   updateData,
   todayStr,
+  getOpenShift,
   formatRs,
   rsToPaisa,
   uid,
@@ -15,6 +16,16 @@ export default function ExpensesPage() {
   const [date, setDate] = useState(todayStr());
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
+  // Default the date picker to the OPEN SHIFT's business date (after
+  // midnight the calendar date has moved on, the shift has not).
+  const dateInitRef = useRef(false);
+  useEffect(() => {
+    if (data && !dateInitRef.current) {
+      dateInitRef.current = true;
+      const shift = getOpenShift(data);
+      if (shift) setDate(shift.businessDate);
+    }
+  }, [data]);
 
   const dayExpenses = useMemo(() => {
     if (!data) return [];
@@ -30,7 +41,20 @@ export default function ExpensesPage() {
     const paisa = rsToPaisa(amount);
     if (!t || paisa <= 0) return;
     updateData((d) => {
-      d.expenses.push({ id: uid(), dateStr: date, title: t, amountPaisa: paisa });
+      const shift = getOpenShift(d);
+      // An expense for the open shift's business date belongs to the
+      // shift (stamped shiftId) — even when entered after midnight.
+      // Expenses deliberately dated to another (legacy) day keep no
+      // shiftId and stay on that date only.
+      const inShift = shift && date === shift.businessDate;
+      const row = {
+        id: uid(),
+        dateStr: inShift ? shift.businessDate : date,
+        title: t,
+        amountPaisa: paisa,
+      };
+      if (inShift) row.shiftId = shift.id;
+      d.expenses.push(row);
     });
     setTitle("");
     setAmount("");

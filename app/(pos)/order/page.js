@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   usePosData,
   updateData,
-  todayStr,
+  getOpenShift,
   computeTotals,
   formatRs,
   uid,
@@ -178,15 +178,29 @@ export default function OrderPage() {
 
   function saveOrder(withPrint) {
     if (cart.length === 0) return;
+    // No open shift = no sale. The invoice must belong to a shift so
+    // a post-midnight bill stays on the shift's business date.
+    const shift = getOpenShift(data);
+    if (!shift) {
+      toast.error(
+        "No shift is open — start the shift first (popup on screen), then save the order."
+      );
+      return;
+    }
     const t = computeTotals(cart, discountType, discountValue, taxPercent);
     let created = null;
     updateData((d) => {
+      // Re-read the open shift from the freshest data inside the save.
+      const openNow = getOpenShift(d) || shift;
       const number = "INV-" + String(d.seq || 1).padStart(4, "0");
       d.seq = (d.seq || 1) + 1;
       created = {
         id: uid(),
         number,
-        dateStr: todayStr(),
+        // Business date of the shift — NOT calendar today. After
+        // midnight this is still the date the shift started.
+        dateStr: openNow.businessDate,
+        shiftId: openNow.id,
         createdAt: Date.now(),
         customerName: customerName.trim(),
         phone: phone.trim(),
@@ -222,6 +236,12 @@ export default function OrderPage() {
       <h1 className="page-title">New Order</h1>
       <p className="page-sub">Tap items to add them to the bill.</p>
       {savedMsg ? <div className="info-box">✅ {savedMsg}</div> : null}
+      {!getOpenShift(data) ? (
+        <div className="error-box">
+          ⛔ No shift is open — start the shift from the popup first.
+          Orders cannot be saved without an open shift.
+        </div>
+      ) : null}
 
       <div className="order-layout">
         <div>
