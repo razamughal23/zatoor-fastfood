@@ -200,21 +200,34 @@ export default function PublicMenu({ categories, deals, toppings }) {
           <div className="pub-menu-head">
             <div>
               <div className="pub-kicker">
-                {cat.items.length} item{cat.items.length !== 1 ? "s" : ""}
+                {cat.comingSoon
+                  ? "Coming Soon"
+                  : `${cat.items.length} item${cat.items.length !== 1 ? "s" : ""}`}
               </div>
               <h2>{cat.title}</h2>
             </div>
-            <a
-              className="pub-btn pub-btn-primary"
-              href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
-                `Hi ${SITE.name}! I want to order: ${cat.title}`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Order {cat.title}
-            </a>
+            {cat.comingSoon ? null : (
+              <a
+                className="pub-btn pub-btn-primary"
+                href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+                  `Hi ${SITE.name}! I want to order: ${cat.title}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Order {cat.title}
+              </a>
+            )}
           </div>
+          {cat.comingSoon ? (
+            <div className="pub-coming-soon">
+              <span className="pub-coming-soon-badge">Coming Soon</span>
+              <p>
+                {cat.title} is on its way — we are preparing something
+                delicious. Stay tuned!
+              </p>
+            </div>
+          ) : (
           <ul className="pub-item-grid">
             {cat.items.map((item) => (
               <li key={item.name} className="pub-menu-item">
@@ -258,6 +271,7 @@ export default function PublicMenu({ categories, deals, toppings }) {
               </li>
             ))}
           </ul>
+          )}
         </section>
       ))}
 
