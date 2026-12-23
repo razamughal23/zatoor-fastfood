@@ -1,850 +1,703 @@
 {
   "version": 1,
-  "exportedAt": "2026-11-29T21:34:33.089Z",
+  "exportedAt": "2026-12-23T17:04:56.956142Z",
   "categories": [
     {
-      "id": "pizzas",
-      "name": "Pizzas",
+      "id": "mxzbyv2l157uheg",
+      "name": "BURGER",
       "sort": 1
     },
     {
-      "id": "shawarma",
-      "name": "Shawarma",
+      "id": "mxzbzgv80x916ds",
+      "name": "SHAWARMA",
       "sort": 2
     },
     {
-      "id": "wraps",
-      "name": "Wraps",
+      "id": "mxzbzqtwov4hroj",
+      "name": "PARATHA ROLL",
       "sort": 3
     },
     {
-      "id": "burgers",
-      "name": "Burgers",
+      "id": "mxzbzycss3daxa2",
+      "name": "WRAPS",
       "sort": 4
     },
     {
-      "id": "sandwiches",
-      "name": "Sandwiches",
+      "id": "mxzc05tow2tcl1t",
+      "name": "SANDWICH",
       "sort": 5
     },
     {
-      "id": "sides",
-      "name": "Side Orders",
+      "id": "mxzc0c9803kgku3",
+      "name": "SHARE BOX",
       "sort": 6
     },
     {
-      "id": "potato",
-      "name": "Potato Break",
+      "id": "mxzc0jucb63tnby",
+      "name": "BROAST",
       "sort": 7
     },
     {
-      "id": "pastas",
-      "name": "Pastas",
+      "id": "mxzc0upwddnc4ov",
+      "name": "FRIES",
       "sort": 8
     },
     {
-      "id": "rolls",
-      "name": "Rolls",
+      "id": "mxzc18b8f4q1uvm",
+      "name": "SIDES ORDER",
       "sort": 9
     },
     {
-      "id": "dips",
-      "name": "Dips",
+      "id": "mxzc1id0r7hnr43",
+      "name": "PASTA",
       "sort": 10
+    },
+    {
+      "id": "mxzc1tfg8y87r3r",
+      "name": "DRINKS",
+      "sort": 11
+    },
+    {
+      "id": "mxzc1zl8ij43r7p",
+      "name": "DIPS",
+      "sort": 12
+    },
+    {
+      "id": "mxzc23y4knpzahj",
+      "name": "ADD ON",
+      "sort": 13
+    },
+    {
+      "id": "mxzc2fl7uyxop12",
+      "name": "CLASSIS PIZZA",
+      "sort": 14
+    },
+    {
+      "id": "mxzc2vx8pk9cij3",
+      "name": "FAVOURITES PIZZA",
+      "sort": 15
+    },
+    {
+      "id": "mxzc37ajnwsb8er",
+      "name": "PREMIUM PIZZA",
+      "sort": 16
     }
   ],
   "items": [
     {
-      "id": "pizzas/cheese-lover",
-      "name": "Cheese Lover",
-      "categoryId": "pizzas",
+      "id": "mxzc5af76j5sc1z",
+      "name": "ZINGER BURGER",
+      "categoryId": "mxzbyv2l157uheg",
       "available": true,
       "sizes": [
         {
-          "name": "Small",
-          "pricePaisa": 45000
+          "name": "ZINGER",
+          "pricePaisa": 30000
         },
         {
-          "name": "Medium",
-          "pricePaisa": 85000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 140000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 180000
+          "name": "ZINGER WITH CHESSE",
+          "pricePaisa": 36000
         }
       ],
-      "description": "Mozzarella cheese and Zatoor pizza sauce.",
-      "image": "/images/pizza.jpg"
+      "image": "/images/burger.jpg",
+      "description": "Crunchy chicken fillet, lettuce and mayo."
     },
     {
-      "id": "pizzas/chicken-tikka",
-      "name": "Chicken Tikka",
-      "categoryId": "pizzas",
+      "id": "mxzc67xni6p5l6i",
+      "name": "MIGHTY ZINGER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 65000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzc6l1vjijyso1",
+      "name": "PATTY BURGER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 22000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzc6zgb6p4kec0",
+      "name": "DOUBLE PATTY",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 38000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzc7crfdqguhcm",
+      "name": "JUMBO PATTY",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 28000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzc7pq2zwt6gvj",
+      "name": "FISH BURGER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 40000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzc85vu3pyi6f7",
+      "name": "JUMBO FISH BURGER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 70000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzca9eybb8npbe",
+      "name": "CHAPLI BURGER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 23000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzcaqd6zz7b3z1",
+      "name": "TIKKA BURGER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 25000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzcb80yjm39u76",
+      "name": "TIKKA TOWER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 52000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzcbl02x7o6wkd",
+      "name": "TOWER BURGER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 48000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzcc3zmqxq3dkf",
+      "name": "CRUNCH BURGER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 25000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzccpopjn2fh79",
+      "name": "CLASSIC HOT DOG",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 29000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzcdbdlabw2eh1",
+      "name": "CRISPY FILLET BURGER",
+      "categoryId": "mxzbyv2l157uheg",
+      "available": true,
+      "pricePaisa": 32000,
+      "image": "/images/burger.jpg"
+    },
+    {
+      "id": "mxzceog1o15yzw9",
+      "name": "CHICKEN SHAWARMA",
+      "categoryId": "mxzbzgv80x916ds",
       "available": true,
       "sizes": [
         {
-          "name": "Small",
-          "pricePaisa": 45000
+          "name": "SMALL",
+          "pricePaisa": 22000
         },
         {
-          "name": "Medium",
-          "pricePaisa": 85000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 140000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 180000
+          "name": "LARGE",
+          "pricePaisa": 27000
         }
       ],
-      "description": "Chicken tikka, onions, cheese & sauce.",
-      "image": "/images/pizza.jpg"
+      "image": "/images/shawarma.jpg"
     },
     {
-      "id": "pizzas/chicken-fajita",
-      "name": "Chicken Fajita",
-      "categoryId": "pizzas",
+      "id": "mxzcf31tcspqpfh",
+      "name": "ZINGER BURGER",
+      "categoryId": "mxzbzgv80x916ds",
       "available": true,
-      "sizes": [
-        {
-          "name": "Small",
-          "pricePaisa": 45000
-        },
-        {
-          "name": "Medium",
-          "pricePaisa": 85000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 140000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 180000
-        }
-      ],
-      "description": "Chicken fajita, onions, green peppers, cheese & sauce.",
-      "image": "/images/pizza.jpg"
+      "pricePaisa": 30000,
+      "image": "/images/burger.jpg",
+      "description": "Crunchy chicken fillet, lettuce and mayo."
     },
     {
-      "id": "pizzas/hot-spicy",
-      "name": "Hot & Spicy",
-      "categoryId": "pizzas",
+      "id": "mxzcfoyxlx3163j",
+      "name": "FISH SHAWARMA",
+      "categoryId": "mxzbzgv80x916ds",
       "available": true,
-      "sizes": [
-        {
-          "name": "Small",
-          "pricePaisa": 50000
-        },
-        {
-          "name": "Medium",
-          "pricePaisa": 90000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 150000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 190000
-        }
-      ],
-      "description": "Mexican chicken, onion, green peppers, red chillies, cheese & sauce.",
-      "image": "/images/pizza.jpg"
+      "pricePaisa": 32000,
+      "image": "/images/shawarma.jpg"
     },
     {
-      "id": "pizzas/veggie-lover",
-      "name": "Veggie Lover",
-      "categoryId": "pizzas",
-      "available": true,
-      "sizes": [
-        {
-          "name": "Small",
-          "pricePaisa": 50000
-        },
-        {
-          "name": "Medium",
-          "pricePaisa": 90000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 150000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 190000
-        }
-      ],
-      "description": "Onions, green pepper, mushrooms, black olives, jalapenos, sweet corn, cheese & pizza sauce.",
-      "image": "/images/pizza.jpg"
-    },
-    {
-      "id": "pizzas/mexican-madness",
-      "name": "Mexican Madness",
-      "categoryId": "pizzas",
-      "available": true,
-      "sizes": [
-        {
-          "name": "Small",
-          "pricePaisa": 50000
-        },
-        {
-          "name": "Medium",
-          "pricePaisa": 90000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 150000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 190000
-        }
-      ],
-      "description": "Mexican chicken, onions, green peppers, jalapenos, cheese & pizza sauce.",
-      "image": "/images/pizza.jpg"
-    },
-    {
-      "id": "pizzas/chicken-supreme",
-      "name": "Chicken Supreme",
-      "categoryId": "pizzas",
-      "available": true,
-      "sizes": [
-        {
-          "name": "Small",
-          "pricePaisa": 50000
-        },
-        {
-          "name": "Medium",
-          "pricePaisa": 90000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 150000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 190000
-        }
-      ],
-      "description": "Chicken sausages, tikka, onions, peppers, mushrooms, olives, corn, cheese & pizza sauce.",
-      "image": "/images/pizza.jpg"
-    },
-    {
-      "id": "pizzas/malai-boti-pizza",
-      "name": "Malai Boti Pizza",
-      "categoryId": "pizzas",
-      "available": true,
-      "sizes": [
-        {
-          "name": "Medium",
-          "pricePaisa": 110000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 170000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 220000
-        }
-      ],
-      "description": "Malai boti chicken, green peppers, onions, cheese and special sauce.",
-      "image": "/images/pizza.jpg"
-    },
-    {
-      "id": "pizzas/cheese-stuffed",
-      "name": "Cheese Stuffed",
-      "categoryId": "pizzas",
-      "available": true,
-      "sizes": [
-        {
-          "name": "Medium",
-          "pricePaisa": 110000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 170000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 220000
-        }
-      ],
-      "description": "Chicken tikka, fajita, green pepper, onions, chillies & sausages.",
-      "image": "/images/pizza.jpg"
-    },
-    {
-      "id": "pizzas/kebab-stuffed",
-      "name": "Kebab Stuffed",
-      "categoryId": "pizzas",
-      "available": true,
-      "sizes": [
-        {
-          "name": "Medium",
-          "pricePaisa": 110000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 170000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 220000
-        }
-      ],
-      "description": "Chicken tikka, sausages, onions, tomato topped with mayonnaise.",
-      "image": "/images/pizza.jpg"
-    },
-    {
-      "id": "pizzas/crown-crust",
-      "name": "Crown Crust",
-      "categoryId": "pizzas",
-      "available": true,
-      "sizes": [
-        {
-          "name": "Medium",
-          "pricePaisa": 110000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 170000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 220000
-        }
-      ],
-      "description": "Chicken kebab, green pepper, onions, green chillies.",
-      "image": "/images/pizza.jpg"
-    },
-    {
-      "id": "pizzas/lazania-pizza",
-      "name": "Lazania Pizza",
-      "categoryId": "pizzas",
-      "available": true,
-      "sizes": [
-        {
-          "name": "Medium",
-          "pricePaisa": 120000
-        },
-        {
-          "name": "Large",
-          "pricePaisa": 180000
-        },
-        {
-          "name": "Extra Large",
-          "pricePaisa": 230000
-        }
-      ],
-      "description": "Pizza sauce, double layer cheese, double chicken, capsicum, olive, jalapeno, special sauce.",
-      "image": "/images/pizza.jpg"
-    },
-    {
-      "id": "shawarma/simple-shawarma",
-      "name": "Simple Shawarma",
-      "categoryId": "shawarma",
+      "id": "mxzcg6c978o8p6l",
+      "name": "CHAPLI SHAWARMA",
+      "categoryId": "mxzbzgv80x916ds",
       "available": true,
       "pricePaisa": 25000,
       "image": "/images/shawarma.jpg"
     },
     {
-      "id": "shawarma/zinger-shawarma",
-      "name": "Zinger Shawarma",
-      "categoryId": "shawarma",
+      "id": "mxzcgqz4s519xz5",
+      "name": "ZINGER PARATHA",
+      "categoryId": "mxzbzqtwov4hroj",
       "available": true,
       "pricePaisa": 33000,
-      "image": "/images/shawarma.jpg"
+      "image": "/images/wrap.jpg"
     },
     {
-      "id": "shawarma/pocket-shawarma",
-      "name": "Pocket Shawarma",
-      "categoryId": "shawarma",
+      "id": "mxzch8gga8j59ve",
+      "name": "CHICKEN PARATHA",
+      "categoryId": "mxzbzqtwov4hroj",
       "available": true,
-      "pricePaisa": 35000,
-      "image": "/images/shawarma.jpg"
+      "pricePaisa": 30000,
+      "image": "/images/wrap.jpg"
     },
     {
-      "id": "shawarma/platter-shawarma",
-      "name": "Platter Shawarma",
-      "categoryId": "shawarma",
+      "id": "mxzchtwwoiypozp",
+      "name": "CHAPLI PARATHA ROLL",
+      "categoryId": "mxzbzqtwov4hroj",
+      "available": true,
+      "pricePaisa": 28000,
+      "image": "/images/wrap.jpg"
+    },
+    {
+      "id": "mxzcicq0d2y4q9l",
+      "name": "WRAPSTER",
+      "categoryId": "mxzbzycss3daxa2",
+      "available": true,
+      "pricePaisa": 70000,
+      "image": "/images/wrap.jpg"
+    },
+    {
+      "id": "mxzcir5s0dlr2vb",
+      "name": "CHESSE ZINGO",
+      "categoryId": "mxzbzycss3daxa2",
+      "available": true,
+      "pricePaisa": 60000,
+      "image": "/images/wrap.jpg"
+    },
+    {
+      "id": "mxzcjdepzoxfdxu",
+      "name": "CRISPY FRIE",
+      "categoryId": "mxzbzycss3daxa2",
+      "available": true,
+      "pricePaisa": 55000,
+      "image": "/images/wrap.jpg"
+    },
+    {
+      "id": "mxzcjtbs2o9li2x",
+      "name": "CLUB SANDWICH",
+      "categoryId": "mxzc05tow2tcl1t",
+      "available": true,
+      "pricePaisa": 40000
+    },
+    {
+      "id": "mxzckoncdvpxhva",
+      "name": "CRUNCHY ZINGO SANDWICH",
+      "categoryId": "mxzc05tow2tcl1t",
+      "available": true,
+      "pricePaisa": 43000
+    },
+    {
+      "id": "mxzcl1u04ambrl8",
+      "name": "TIKKA SANDWICH",
+      "categoryId": "mxzc05tow2tcl1t",
+      "available": true,
+      "pricePaisa": 40000
+    },
+    {
+      "id": "mxzclrn3im4o886",
+      "name": "STRIP AND CHIPS",
+      "categoryId": "mxzc0c9803kgku3",
+      "available": true,
+      "pricePaisa": 65000,
+      "image": "/images/fries.jpg"
+    },
+    {
+      "id": "mxzcm8vrkjuhe9q",
+      "name": "FISH AND CHIPS",
+      "categoryId": "mxzc0c9803kgku3",
+      "available": true,
+      "pricePaisa": 75000,
+      "image": "/images/fries.jpg"
+    },
+    {
+      "id": "mxzcmoe7ipzpqkm",
+      "name": "CRISPY FUN",
+      "categoryId": "mxzc0c9803kgku3",
+      "available": true,
+      "pricePaisa": 72000,
+      "image": "/images/fries.jpg"
+    },
+    {
+      "id": "mxzconev9tkkpbz",
+      "name": "BROAST",
+      "categoryId": "mxzc0jucb63tnby",
       "available": true,
       "sizes": [
         {
-          "name": "Small",
-          "pricePaisa": 50000
+          "name": "QUARTER BROAST",
+          "pricePaisa": 58000
         },
         {
-          "name": "Large",
+          "name": "HALF BROAST",
+          "pricePaisa": 110000
+        },
+        {
+          "name": "FULL BROAST",
+          "pricePaisa": 215000
+        }
+      ],
+      "image": "/images/fries.jpg"
+    },
+    {
+      "id": "mxzcpw6vj23l1pd",
+      "name": "NUGGETS",
+      "categoryId": "mxzc18b8f4q1uvm",
+      "available": true,
+      "sizes": [
+        {
+          "name": "5PC",
+          "pricePaisa": 22000
+        },
+        {
+          "name": "10PC",
+          "pricePaisa": 40000
+        }
+      ],
+      "image": "/images/fries.jpg"
+    },
+    {
+      "id": "mxzcqonaxf3b50g",
+      "name": "HOT WINGS",
+      "categoryId": "mxzc18b8f4q1uvm",
+      "available": true,
+      "sizes": [
+        {
+          "name": "5PC",
+          "pricePaisa": 25000
+        },
+        {
+          "name": "10PC",
+          "pricePaisa": 50000
+        }
+      ],
+      "image": "/images/fries.jpg"
+    },
+    {
+      "id": "mxzcrd9ym82k2pt",
+      "name": "HOT SHOT",
+      "categoryId": "mxzc18b8f4q1uvm",
+      "available": true,
+      "sizes": [
+        {
+          "name": "5PC",
+          "pricePaisa": 18000
+        },
+        {
+          "name": "10PC",
+          "pricePaisa": 32000
+        }
+      ],
+      "image": "/images/fries.jpg"
+    },
+    {
+      "id": "mxzcs3umg15z5ly",
+      "name": "CHICKEN STRIP",
+      "categoryId": "mxzc18b8f4q1uvm",
+      "available": true,
+      "pricePaisa": 10000,
+      "image": "/images/fries.jpg"
+    },
+    {
+      "id": "mxzcuc1ywd75xtq",
+      "name": "CRISPY CHICKEN",
+      "categoryId": "mxzc18b8f4q1uvm",
+      "available": true,
+      "sizes": [
+        {
+          "name": "LEG",
+          "pricePaisa": 23000
+        },
+        {
+          "name": "THAI",
+          "pricePaisa": 25000
+        },
+        {
+          "name": "CHEST",
+          "pricePaisa": 25000
+        },
+        {
+          "name": "WING",
+          "pricePaisa": 19000
+        }
+      ],
+      "image": "/images/fries.jpg"
+    },
+    {
+      "id": "mxzcv05pwr3xpw2",
+      "name": "BBQ WING",
+      "categoryId": "mxzc18b8f4q1uvm",
+      "available": true,
+      "sizes": [
+        {
+          "name": "5PC",
+          "pricePaisa": 35000
+        },
+        {
+          "name": "10PC",
           "pricePaisa": 60000
         }
       ],
-      "image": "/images/shawarma.jpg"
+      "image": "/images/fries.jpg"
     },
     {
-      "id": "shawarma/jumbo-shawarma",
-      "name": "Jumbo Shawarma",
-      "categoryId": "shawarma",
+      "id": "mxzcxa3hn0wjnpm",
+      "name": "FRIES",
+      "categoryId": "mxzc0upwddnc4ov",
       "available": true,
-      "pricePaisa": 40000,
-      "image": "/images/shawarma.jpg"
+      "sizes": [
+        {
+          "name": "REGULAR",
+          "pricePaisa": 10000
+        },
+        {
+          "name": "SMALL",
+          "pricePaisa": 15000
+        },
+        {
+          "name": "LAEGE",
+          "pricePaisa": 25000
+        }
+      ],
+      "image": "/images/fries.jpg"
     },
     {
-      "id": "shawarma/chicken-cheese",
-      "name": "Chicken Cheese",
-      "categoryId": "shawarma",
-      "available": true,
-      "pricePaisa": 30000,
-      "image": "/images/shawarma.jpg"
-    },
-    {
-      "id": "shawarma/jumbo-quesadila",
-      "name": "Jumbo Quesadila",
-      "categoryId": "shawarma",
-      "available": true,
-      "pricePaisa": 65000,
-      "image": "/images/shawarma.jpg"
-    },
-    {
-      "id": "shawarma/cheesy-quesadila",
-      "name": "Cheesy Quesadila",
-      "categoryId": "shawarma",
-      "available": true,
-      "pricePaisa": 45000,
-      "image": "/images/shawarma.jpg"
-    },
-    {
-      "id": "shawarma/pita-jumbo-special",
-      "name": "Pita Jumbo Special",
-      "categoryId": "shawarma",
-      "available": true,
-      "pricePaisa": 45000,
-      "image": "/images/shawarma.jpg"
-    },
-    {
-      "id": "wraps/classic-cheese-wrap",
-      "name": "Classic Cheese Wrap",
-      "categoryId": "wraps",
-      "available": true,
-      "pricePaisa": 50000,
-      "description": "Special bread, cheese, chicken, onions, green pepper & sauce.",
-      "image": "/images/wrap.jpg"
-    },
-    {
-      "id": "wraps/mexican-wrap",
-      "name": "Mexican Wrap",
-      "categoryId": "wraps",
-      "available": true,
-      "pricePaisa": 50000,
-      "description": "Special bread, mustard sauce, hot sauce, green chillies, jalapeno, cheese, chicken, black olives & sauce.",
-      "image": "/images/wrap.jpg"
-    },
-    {
-      "id": "wraps/zatoor-special",
-      "name": "Zatoor Special",
-      "categoryId": "wraps",
-      "available": true,
-      "pricePaisa": 60000,
-      "description": "Chicken sausages, tikka, onion, green pepper, mushroom, black olives, cheese, fries & sauce.",
-      "image": "/images/wrap.jpg"
-    },
-    {
-      "id": "wraps/crispy-wrap-twister",
-      "name": "Crispy Wrap (Twister)",
-      "categoryId": "wraps",
-      "available": true,
-      "pricePaisa": 45000,
-      "image": "/images/wrap.jpg"
-    },
-    {
-      "id": "wraps/tortilla-wrap",
-      "name": "Tortilla Wrap",
-      "categoryId": "wraps",
-      "available": true,
-      "pricePaisa": 45000,
-      "image": "/images/wrap.jpg"
-    },
-    {
-      "id": "wraps/cheese-tortilla-wrap",
-      "name": "Cheese Tortilla Wrap",
-      "categoryId": "wraps",
-      "available": true,
-      "pricePaisa": 50000,
-      "image": "/images/wrap.jpg"
-    },
-    {
-      "id": "burgers/chicken-patty-burger",
-      "name": "Chicken Patty Burger",
-      "categoryId": "burgers",
-      "available": true,
-      "pricePaisa": 35000,
-      "description": "Chicken patty, lettuce and mayo.",
-      "image": "/images/burger.jpg"
-    },
-    {
-      "id": "burgers/zinger-burger",
-      "name": "Zinger Burger",
-      "categoryId": "burgers",
-      "available": true,
-      "pricePaisa": 40000,
-      "description": "Crunchy chicken fillet, lettuce and mayo.",
-      "image": "/images/burger.jpg"
-    },
-    {
-      "id": "burgers/tender-crunch-burger",
-      "name": "Tender Crunch Burger",
-      "categoryId": "burgers",
-      "available": true,
-      "pricePaisa": 40000,
-      "description": "Crispy tender fillet, lettuce, jalapenos, cheese slice, chipotle sauce.",
-      "image": "/images/burger.jpg"
-    },
-    {
-      "id": "burgers/cheese-jalapeno",
-      "name": "Cheese & Jalapeno",
-      "categoryId": "burgers",
-      "available": true,
-      "pricePaisa": 45000,
-      "description": "Double grill chicken patty, cheese, tomato, onion rings, lettuce, jalapeno.",
-      "image": "/images/burger.jpg"
-    },
-    {
-      "id": "burgers/double-zinger-burger",
-      "name": "Double Zinger Burger",
-      "categoryId": "burgers",
-      "available": true,
-      "pricePaisa": 65000,
-      "description": "Double crunchy chicken fillet, cheese slice, lettuce, mustard sauce and mayo.",
-      "image": "/images/burger.jpg"
-    },
-    {
-      "id": "burgers/crazy-beef",
-      "name": "Crazy Beef",
-      "categoryId": "burgers",
-      "available": true,
-      "pricePaisa": 60000,
-      "description": "Grill beef patty, cheese slice and jalapeno sauce.",
-      "image": "/images/burger.jpg"
-    },
-    {
-      "id": "burgers/passionate-punch",
-      "name": "Passionate Punch",
-      "categoryId": "burgers",
-      "available": true,
-      "pricePaisa": 50000,
-      "description": "Grill beef patty, cheese, tomato, onion rings, lettuce, jalapeno, thousand island sauce.",
-      "image": "/images/burger.jpg"
-    },
-    {
-      "id": "burgers/grill-delight",
-      "name": "Grill Delight",
-      "categoryId": "burgers",
-      "available": true,
-      "pricePaisa": 65000,
-      "description": "Double grilled beef patty, cheese, onion ring, lettuce, jalapeno and BBQ sauce.",
-      "image": "/images/burger.jpg"
-    },
-    {
-      "id": "sandwiches/classic-sandwich",
-      "name": "Classic Sandwich",
-      "categoryId": "sandwiches",
-      "available": true,
-      "pricePaisa": 40000
-    },
-    {
-      "id": "sandwiches/mexican-grilled",
-      "name": "Mexican Grilled",
-      "categoryId": "sandwiches",
-      "available": true,
-      "pricePaisa": 35000
-    },
-    {
-      "id": "sandwiches/bbq-chicken",
-      "name": "BBQ Chicken",
-      "categoryId": "sandwiches",
-      "available": true,
-      "pricePaisa": 40000
-    },
-    {
-      "id": "sides/hot-wings-10-pcs",
-      "name": "Hot Wings (10 pcs)",
-      "categoryId": "sides",
-      "available": true,
-      "pricePaisa": 50000
-    },
-    {
-      "id": "sides/hot-wings-5-pcs",
-      "name": "Hot Wings (5 pcs)",
-      "categoryId": "sides",
-      "available": true,
-      "pricePaisa": 25000
-    },
-    {
-      "id": "sides/nuggets-10-pcs",
-      "name": "Nuggets (10 pcs)",
-      "categoryId": "sides",
-      "available": true,
-      "pricePaisa": 40000
-    },
-    {
-      "id": "sides/nuggets-5-pcs",
-      "name": "Nuggets (5 pcs)",
-      "categoryId": "sides",
-      "available": true,
-      "pricePaisa": 25000
-    },
-    {
-      "id": "sides/fried-thai-piece",
-      "name": "Fried Thai Piece",
-      "categoryId": "sides",
-      "available": true,
-      "pricePaisa": 27000
-    },
-    {
-      "id": "sides/cheese-slice",
-      "name": "Cheese Slice",
-      "categoryId": "sides",
-      "available": true,
-      "pricePaisa": 5000
-    },
-    {
-      "id": "potato/regular-fries",
-      "name": "Regular Fries",
-      "categoryId": "potato",
+      "id": "mxzcxqwl4wk0d4v",
+      "name": "MASALA FRIES",
+      "categoryId": "mxzc0upwddnc4ov",
       "available": true,
       "pricePaisa": 20000,
       "image": "/images/fries.jpg"
     },
     {
-      "id": "potato/large-fries",
-      "name": "Large Fries",
-      "categoryId": "potato",
+      "id": "mxzcyp3hmgxre4t",
+      "name": "LOADED FRIES",
+      "categoryId": "mxzc0upwddnc4ov",
       "available": true,
-      "pricePaisa": 30000,
+      "sizes": [
+        {
+          "name": "SMALL",
+          "pricePaisa": 33000
+        },
+        {
+          "name": "LAEGE",
+          "pricePaisa": 45000
+        }
+      ],
       "image": "/images/fries.jpg"
     },
     {
-      "id": "potato/family-fries",
-      "name": "Family Fries",
-      "categoryId": "potato",
-      "available": true,
-      "pricePaisa": 40000,
-      "image": "/images/fries.jpg"
-    },
-    {
-      "id": "potato/loaded-fries-small",
-      "name": "Loaded Fries (Small)",
-      "categoryId": "potato",
-      "available": true,
-      "pricePaisa": 40000,
-      "image": "/images/fries.jpg"
-    },
-    {
-      "id": "potato/loaded-fries-large",
-      "name": "Loaded Fries (Large)",
-      "categoryId": "potato",
-      "available": true,
-      "pricePaisa": 60000,
-      "image": "/images/fries.jpg"
-    },
-    {
-      "id": "pastas/creamy-pasta",
-      "name": "Creamy Pasta",
-      "categoryId": "pastas",
-      "available": true,
-      "pricePaisa": 45000,
-      "description": "Chicken chunks, capsicum, olives, chicken sausages & white sauce."
-    },
-    {
-      "id": "pastas/crunchy-pasta",
-      "name": "Crunchy Pasta",
-      "categoryId": "pastas",
+      "id": "mxzcz13h1np737x",
+      "name": "PIZZA FRIES",
+      "categoryId": "mxzc0upwddnc4ov",
       "available": true,
       "pricePaisa": 55000,
-      "description": "Crispy chicken chunks, capsicum, olives, chicken sausages & white sauce."
+      "image": "/images/fries.jpg"
     },
     {
-      "id": "rolls/spring-roll",
-      "name": "Spring Roll",
-      "categoryId": "rolls",
+      "id": "mxzd0kjwnw9rcmm",
+      "name": "COLA NEXT",
+      "categoryId": "mxzc1tfg8y87r3r",
       "available": true,
-      "pricePaisa": 40000
+      "sizes": [
+        {
+          "name": "350ML",
+          "pricePaisa": 7000
+        },
+        {
+          "name": "500ML",
+          "pricePaisa": 10000
+        },
+        {
+          "name": "LITER",
+          "pricePaisa": 15000
+        },
+        {
+          "name": "1.5LITER",
+          "pricePaisa": 20000
+        }
+      ]
     },
     {
-      "id": "rolls/malai-roll",
-      "name": "Malai Roll",
-      "categoryId": "rolls",
+      "id": "mxzd1nacqtuk5bp",
+      "name": "FIZZ UP",
+      "categoryId": "mxzc1tfg8y87r3r",
       "available": true,
-      "pricePaisa": 35000
+      "sizes": [
+        {
+          "name": "350ML",
+          "pricePaisa": 7000
+        },
+        {
+          "name": "500ML",
+          "pricePaisa": 10000
+        },
+        {
+          "name": "1LITER",
+          "pricePaisa": 15000
+        },
+        {
+          "name": "1.5LITER",
+          "pricePaisa": 20000
+        }
+      ]
     },
     {
-      "id": "rolls/chicken-paratha-roll",
-      "name": "Chicken Paratha Roll",
-      "categoryId": "rolls",
+      "id": "mxzd30fo8fu6msk",
+      "name": "NEXT CAN",
+      "categoryId": "mxzc1tfg8y87r3r",
       "available": true,
-      "pricePaisa": 30000
+      "sizes": [
+        {
+          "name": "COLA",
+          "pricePaisa": 12000
+        },
+        {
+          "name": "FIZZ UP",
+          "pricePaisa": 12000
+        },
+        {
+          "name": "RANGO",
+          "pricePaisa": 12000
+        }
+      ]
     },
     {
-      "id": "rolls/twister-paratha-roll",
-      "name": "Twister Paratha Roll",
-      "categoryId": "rolls",
+      "id": "mxzd47b09fe7w70",
+      "name": "COCA COLA CAN",
+      "categoryId": "mxzc1tfg8y87r3r",
       "available": true,
-      "pricePaisa": 40000
+      "sizes": [
+        {
+          "name": "COCA COLA",
+          "pricePaisa": 15000
+        },
+        {
+          "name": "SPRITE",
+          "pricePaisa": 15000
+        },
+        {
+          "name": "FANTA",
+          "pricePaisa": 15000
+        }
+      ]
     },
     {
-      "id": "dips/chipotle",
-      "name": "Chipotle",
-      "categoryId": "dips",
+      "id": "mxzd4wlvx75ojks",
+      "name": "MALT CAN",
+      "categoryId": "mxzc1tfg8y87r3r",
+      "available": true,
+      "sizes": [
+        {
+          "name": "LEMON",
+          "pricePaisa": 13000
+        },
+        {
+          "name": "PEACH",
+          "pricePaisa": 13000
+        }
+      ]
+    },
+    {
+      "id": "mxzd5cgbo9lwh4x",
+      "name": "AYLO APPLE",
+      "categoryId": "mxzc1tfg8y87r3r",
+      "available": true,
+      "pricePaisa": 12000
+    },
+    {
+      "id": "mxzd5qgz07w5te0",
+      "name": "MANGO JUICE",
+      "categoryId": "mxzc1tfg8y87r3r",
+      "available": true,
+      "pricePaisa": 6000
+    },
+    {
+      "id": "mxzd63wbtn1yra1",
+      "name": "BUN",
+      "categoryId": "mxzc23y4knpzahj",
       "available": true,
       "pricePaisa": 5000
     },
     {
-      "id": "dips/plain-mayo",
-      "name": "Plain Mayo",
-      "categoryId": "dips",
+      "id": "mxzd6l7nrtozsfb",
+      "name": "CHESSE",
+      "categoryId": "mxzc23y4knpzahj",
+      "available": true,
+      "pricePaisa": 6000
+    },
+    {
+      "id": "mxzd7183w6xxb3f",
+      "name": "OLIVE",
+      "categoryId": "mxzc23y4knpzahj",
       "available": true,
       "pricePaisa": 5000
     },
     {
-      "id": "dips/garlic-mayo",
-      "name": "Garlic Mayo",
-      "categoryId": "dips",
+      "id": "mxzd7s6j1ljcud0",
+      "name": "MAYO",
+      "categoryId": "mxzc1zl8ij43r7p",
       "available": true,
-      "pricePaisa": 5000
+      "pricePaisa": 6000
     },
     {
-      "id": "dips/thousand-island",
-      "name": "Thousand Island",
-      "categoryId": "dips",
-      "available": true,
-      "pricePaisa": 5000
-    },
-    {
-      "id": "dips/bbq",
+      "id": "mxzd8a4qw9qf3r5",
       "name": "BBQ",
-      "categoryId": "dips",
+      "categoryId": "mxzc1zl8ij43r7p",
       "available": true,
-      "pricePaisa": 5000
+      "pricePaisa": 6000
+    },
+    {
+      "id": "mxzd8pb64iuwvi0",
+      "name": "GARLIC",
+      "categoryId": "mxzc1zl8ij43r7p",
+      "available": true,
+      "pricePaisa": 6000
+    },
+    {
+      "id": "mxzd95t65mkqexz",
+      "name": "THAI SWEET CHILLI",
+      "categoryId": "mxzc1zl8ij43r7p",
+      "available": true,
+      "pricePaisa": 6000
+    },
+    {
+      "id": "mxzd9k9m490mbfo",
+      "name": "HONEY MUSTARD",
+      "categoryId": "mxzc1zl8ij43r7p",
+      "available": true,
+      "pricePaisa": 7000
+    },
+    {
+      "id": "mxzd9y2igdk8s6t",
+      "name": "DYNAMITE",
+      "categoryId": "mxzc1zl8ij43r7p",
+      "available": true,
+      "pricePaisa": 7000
     }
   ],
-  "deals": [
-    {
-      "id": "deal-1",
-      "name": "Deal 1",
-      "pricePaisa": 95000,
-      "components": [
-        {
-          "itemId": "pizzas/cheese-lover",
-          "qty": 2,
-          "name": "Cheese Lover",
-          "pricePaisa": 45000
-        }
-      ],
-      "description": "2 Small Pizzas + 1 Half Ltr Bottle"
-    },
-    {
-      "id": "deal-2",
-      "name": "Deal 2",
-      "pricePaisa": 45000,
-      "components": [
-        {
-          "itemId": "burgers/zinger-burger",
-          "qty": 1,
-          "name": "Zinger Burger",
-          "pricePaisa": 40000
-        },
-        {
-          "itemId": "potato/regular-fries",
-          "qty": 1,
-          "name": "Regular Fries",
-          "pricePaisa": 20000
-        }
-      ],
-      "description": "1 Zinger Burger + Fries + 345ml Bottle"
-    },
-    {
-      "id": "deal-3",
-      "name": "Deal 3",
-      "pricePaisa": 239900,
-      "components": [
-        {
-          "itemId": "pizzas/cheese-lover",
-          "qty": 1,
-          "name": "Cheese Lover",
-          "pricePaisa": 45000
-        },
-        {
-          "itemId": "burgers/zinger-burger",
-          "qty": 2,
-          "name": "Zinger Burger",
-          "pricePaisa": 40000
-        },
-        {
-          "itemId": "potato/regular-fries",
-          "qty": 1,
-          "name": "Regular Fries",
-          "pricePaisa": 20000
-        }
-      ],
-      "description": "1 Large Pizza + 2 Zinger Burgers + 1 Regular Fries + 1.5 Ltr Bottle"
-    },
-    {
-      "id": "deal-4",
-      "name": "Deal 4",
-      "pricePaisa": 145000,
-      "components": [
-        {
-          "itemId": "wraps/mexican-wrap",
-          "qty": 2,
-          "name": "Mexican Wrap",
-          "pricePaisa": 50000
-        },
-        {
-          "itemId": "wraps/tortilla-wrap",
-          "qty": 1,
-          "name": "Tortilla Wrap",
-          "pricePaisa": 45000
-        }
-      ],
-      "description": "2 Mexican Wraps + 1 Tortilla Wrap + 1.5 Ltr Bottle"
-    },
-    {
-      "id": "deal-5",
-      "name": "Deal 5",
-      "pricePaisa": 270000,
-      "components": [
-        {
-          "itemId": "pizzas/cheese-lover",
-          "qty": 1,
-          "name": "Cheese Lover",
-          "pricePaisa": 45000
-        },
-        {
-          "itemId": "sandwiches/bbq-chicken",
-          "qty": 1,
-          "name": "BBQ Chicken",
-          "pricePaisa": 40000
-        },
-        {
-          "itemId": "potato/loaded-fries-small",
-          "qty": 1,
-          "name": "Loaded Fries (Small)",
-          "pricePaisa": 40000
-        },
-        {
-          "itemId": "sides/hot-wings-5-pcs",
-          "qty": 1,
-          "name": "Hot Wings (5 pcs)",
-          "pricePaisa": 25000
-        }
-      ],
-      "description": "1 XL Pizza + 1 BBQ Sandwich + 1 Small Loaded Fries + 5 Wings + 1.5 Ltr Bottle"
-    }
-  ]
+  "deals": []
 }
