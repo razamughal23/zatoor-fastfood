@@ -5,11 +5,14 @@
 //    otherwise the cached /login, otherwise a plain offline message.
 //    Redirected responses are never cached under another page's name, so a
 //    logged-out user can never be trapped by a stale cached page.
+//  - /menu.json (the public menu, updated by pushing a new file) →
+//    network-first; cache is only an offline fallback. Cache-first here
+//    would pin returning visitors to the OLD menu forever.
 //  - Everything else (logo, icons, manifest) → cache-first, fill from network.
 //  - The app's data lives in localStorage, not in HTTP responses, so the SW
 //    never touches it. Non-GET requests always go to the network.
 // Bump CACHE whenever this file changes meaningfully.
-const CACHE = 'zatoor-shell-v4';
+const CACHE = 'zatoor-shell-v5';
 const PRECACHE = ['/login', '/manifest.webmanifest', '/logo.png', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -75,6 +78,28 @@ self.addEventListener('fetch', (event) => {
             '<!doctype html><html><body style="font-family:sans-serif;padding:24px"><h2>You are offline</h2><p>Zatoor POS could not load this page. Start the app server and reopen the app.</p></body></html>',
             { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           );
+        }
+      })()
+    );
+    return;
+  }
+
+  // Public menu — network-first so a newly pushed menu.json shows up
+  // immediately; the cached copy is only for offline use.
+  if (url.pathname === '/menu.json') {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        try {
+          const res = await fetch(request);
+          if (res && res.status === 200) {
+            cache.put(request, res.clone());
+          }
+          return res;
+        } catch {
+          const hit = await cache.match(request);
+          if (hit) return hit;
+          throw new Error('menu.json unavailable offline');
         }
       })()
     );
