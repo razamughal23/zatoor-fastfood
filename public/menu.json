@@ -3,82 +3,82 @@
   "exportedAt": "2026-12-23T17:27:04.017123Z",
   "categories": [
     {
-      "id": "mxzbyv2l157uheg",
+      "id": "burger",
       "name": "BURGER",
       "sort": 1
     },
     {
-      "id": "mxzbzgv80x916ds",
+      "id": "shawarma",
       "name": "SHAWARMA",
       "sort": 2
     },
     {
-      "id": "mxzbzqtwov4hroj",
+      "id": "paratha-roll",
       "name": "PARATHA ROLL",
       "sort": 3
     },
     {
-      "id": "mxzbzycss3daxa2",
+      "id": "wraps",
       "name": "WRAPS",
       "sort": 4
     },
     {
-      "id": "mxzc05tow2tcl1t",
+      "id": "sandwich",
       "name": "SANDWICH",
       "sort": 5
     },
     {
-      "id": "mxzc0c9803kgku3",
+      "id": "share-box",
       "name": "SHARE BOX",
       "sort": 6
     },
     {
-      "id": "mxzc0jucb63tnby",
+      "id": "broast",
       "name": "BROAST",
       "sort": 7
     },
     {
-      "id": "mxzc0upwddnc4ov",
+      "id": "fries",
       "name": "FRIES",
       "sort": 8
     },
     {
-      "id": "mxzc18b8f4q1uvm",
+      "id": "sides-order",
       "name": "SIDES ORDER",
       "sort": 9
     },
     {
-      "id": "mxzc1id0r7hnr43",
+      "id": "pasta",
       "name": "PASTA",
       "sort": 10
     },
     {
-      "id": "mxzc1tfg8y87r3r",
+      "id": "drinks",
       "name": "DRINKS",
       "sort": 11
     },
     {
-      "id": "mxzc1zl8ij43r7p",
+      "id": "dips",
       "name": "DIPS",
       "sort": 12
     },
     {
-      "id": "mxzc23y4knpzahj",
+      "id": "add-on",
       "name": "ADD ON",
       "sort": 13
     },
     {
-      "id": "mxzc2fl7uyxop12",
+      "id": "classis-pizza",
       "name": "CLASSIS PIZZA",
       "sort": 14
     },
     {
-      "id": "mxzc2vx8pk9cij3",
+      "id": "favourites-pizza",
       "name": "FAVOURITES PIZZA",
       "sort": 15
     },
     {
-      "id": "mxzc37ajnwsb8er",
+      "id": "premium-pizza",
       "name": "PREMIUM PIZZA",
       "sort": 16
     }
@@ -87,7 +87,7 @@
     {
       "id": "mxzc5af76j5sc1z",
       "name": "ZINGER BURGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "sizes": [
         {
@@ -105,7 +105,7 @@
     {
       "id": "mxzc67xni6p5l6i",
       "name": "MIGHTY ZINGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 65000,
       "image": "/images/burger.jpg"
@@ -113,7 +113,7 @@
     {
       "id": "mxzc6l1vjijyso1",
       "name": "PATTY BURGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 22000,
       "image": "/images/burger.jpg"
@@ -121,7 +121,7 @@
     {
       "id": "mxzc6zgb6p4kec0",
       "name": "DOUBLE PATTY",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 38000,
       "image": "/images/burger.jpg"
@@ -129,7 +129,7 @@
     {
       "id": "mxzc7crfdqguhcm",
       "name": "JUMBO PATTY",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 28000,
       "image": "/images/burger.jpg"
@@ -137,7 +137,7 @@
     {
       "id": "mxzc7pq2zwt6gvj",
       "name": "FISH BURGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 40000,
       "image": "/images/burger.jpg"
@@ -145,7 +145,7 @@
     {
       "id": "mxzc85vu3pyi6f7",
       "name": "JUMBO FISH BURGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 70000,
       "image": "/images/burger.jpg"
@@ -153,7 +153,7 @@
     {
       "id": "mxzca9eybb8npbe",
       "name": "CHAPLI BURGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 23000,
       "image": "/images/burger.jpg"
@@ -161,7 +161,7 @@
     {
       "id": "mxzcaqd6zz7b3z1",
       "name": "TIKKA BURGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 25000,
       "image": "/images/burger.jpg"
@@ -169,7 +169,7 @@
     {
       "id": "mxzcb80yjm39u76",
       "name": "TIKKA TOWER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 52000,
       "image": "/images/burger.jpg"
@@ -177,7 +177,7 @@
     {
       "id": "mxzcbl02x7o6wkd",
       "name": "TOWER BURGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 48000,
       "image": "/images/burger.jpg"
@@ -185,7 +185,7 @@
     {
       "id": "mxzcc3zmqxq3dkf",
       "name": "CRUNCH BURGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 25000,
       "image": "/images/burger.jpg"
@@ -193,7 +193,7 @@
     {
       "id": "mxzccpopjn2fh79",
       "name": "CLASSIC HOT DOG",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 29000,
       "image": "/images/burger.jpg"
@@ -201,7 +201,7 @@
     {
       "id": "mxzcdbdlabw2eh1",
       "name": "CRISPY FILLET BURGER",
-      "categoryId": "mxzbyv2l157uheg",
+      "categoryId": "burger",
       "available": true,
       "pricePaisa": 32000,
       "image": "/images/burger.jpg"
@@ -209,7 +209,7 @@
     {
       "id": "mxzceog1o15yzw9",
       "name": "CHICKEN SHAWARMA",
-      "categoryId": "mxzbzgv80x916ds",
+      "categoryId": "shawarma",
       "available": true,
       "sizes": [
         {
@@ -226,7 +226,7 @@
     {
       "id": "mxzcf31tcspqpfh",
       "name": "ZINGER BURGER",
-      "categoryId": "mxzbzgv80x916ds",
+      "categoryId": "shawarma",
       "available": true,
       "pricePaisa": 30000,
       "image": "/images/burger.jpg",
@@ -235,7 +235,7 @@
     {
       "id": "mxzcfoyxlx3163j",
       "name": "FISH SHAWARMA",
-      "categoryId": "mxzbzgv80x916ds",
+      "categoryId": "shawarma",
       "available": true,
       "pricePaisa": 32000,
       "image": "/images/shawarma.jpg"
@@ -243,7 +243,7 @@
     {
       "id": "mxzcg6c978o8p6l",
       "name": "CHAPLI SHAWARMA",
-      "categoryId": "mxzbzgv80x916ds",
+      "categoryId": "shawarma",
       "available": true,
       "pricePaisa": 25000,
       "image": "/images/shawarma.jpg"
@@ -251,7 +251,7 @@
     {
       "id": "mxzcgqz4s519xz5",
       "name": "ZINGER PARATHA",
-      "categoryId": "mxzbzqtwov4hroj",
+      "categoryId": "paratha-roll",
       "available": true,
       "pricePaisa": 33000,
       "image": "/images/wrap.jpg"
@@ -259,7 +259,7 @@
     {
       "id": "mxzch8gga8j59ve",
       "name": "CHICKEN PARATHA",
-      "categoryId": "mxzbzqtwov4hroj",
+      "categoryId": "paratha-roll",
       "available": true,
       "pricePaisa": 30000,
       "image": "/images/wrap.jpg"
@@ -267,7 +267,7 @@
     {
       "id": "mxzchtwwoiypozp",
       "name": "CHAPLI PARATHA ROLL",
-      "categoryId": "mxzbzqtwov4hroj",
+      "categoryId": "paratha-roll",
       "available": true,
       "pricePaisa": 28000,
       "image": "/images/wrap.jpg"
@@ -275,7 +275,7 @@
     {
       "id": "mxzcicq0d2y4q9l",
       "name": "WRAPSTER",
-      "categoryId": "mxzbzycss3daxa2",
+      "categoryId": "wraps",
       "available": true,
       "pricePaisa": 70000,
       "image": "/images/wrap.jpg"
@@ -283,7 +283,7 @@
     {
       "id": "mxzcir5s0dlr2vb",
       "name": "CHESSE ZINGO",
-      "categoryId": "mxzbzycss3daxa2",
+      "categoryId": "wraps",
       "available": true,
       "pricePaisa": 60000,
       "image": "/images/wrap.jpg"
@@ -291,7 +291,7 @@
     {
       "id": "mxzcjdepzoxfdxu",
       "name": "CRISPY FRIE",
-      "categoryId": "mxzbzycss3daxa2",
+      "categoryId": "wraps",
       "available": true,
       "pricePaisa": 55000,
       "image": "/images/wrap.jpg"
@@ -299,28 +299,28 @@
     {
       "id": "mxzcjtbs2o9li2x",
       "name": "CLUB SANDWICH",
-      "categoryId": "mxzc05tow2tcl1t",
+      "categoryId": "sandwich",
       "available": true,
       "pricePaisa": 40000
     },
     {
       "id": "mxzckoncdvpxhva",
       "name": "CRUNCHY ZINGO SANDWICH",
-      "categoryId": "mxzc05tow2tcl1t",
+      "categoryId": "sandwich",
       "available": true,
       "pricePaisa": 43000
     },
     {
       "id": "mxzcl1u04ambrl8",
       "name": "TIKKA SANDWICH",
-      "categoryId": "mxzc05tow2tcl1t",
+      "categoryId": "sandwich",
       "available": true,
       "pricePaisa": 40000
     },
     {
       "id": "mxzclrn3im4o886",
       "name": "STRIP AND CHIPS",
-      "categoryId": "mxzc0c9803kgku3",
+      "categoryId": "share-box",
       "available": true,
       "pricePaisa": 65000,
       "image": "/images/fries.jpg"
@@ -328,7 +328,7 @@
     {
       "id": "mxzcm8vrkjuhe9q",
       "name": "FISH AND CHIPS",
-      "categoryId": "mxzc0c9803kgku3",
+      "categoryId": "share-box",
       "available": true,
       "pricePaisa": 75000,
       "image": "/images/fries.jpg"
@@ -336,7 +336,7 @@
     {
       "id": "mxzcmoe7ipzpqkm",
       "name": "CRISPY FUN",
-      "categoryId": "mxzc0c9803kgku3",
+      "categoryId": "share-box",
       "available": true,
       "pricePaisa": 72000,
       "image": "/images/fries.jpg"
@@ -344,7 +344,7 @@
     {
       "id": "mxzconev9tkkpbz",
       "name": "BROAST",
-      "categoryId": "mxzc0jucb63tnby",
+      "categoryId": "broast",
       "available": true,
       "sizes": [
         {
@@ -365,7 +365,7 @@
     {
       "id": "mxzcpw6vj23l1pd",
       "name": "NUGGETS",
-      "categoryId": "mxzc18b8f4q1uvm",
+      "categoryId": "sides-order",
       "available": true,
       "sizes": [
         {
@@ -382,7 +382,7 @@
     {
       "id": "mxzcqonaxf3b50g",
       "name": "HOT WINGS",
-      "categoryId": "mxzc18b8f4q1uvm",
+      "categoryId": "sides-order",
       "available": true,
       "sizes": [
         {
@@ -399,7 +399,7 @@
     {
       "id": "mxzcrd9ym82k2pt",
       "name": "HOT SHOT",
-      "categoryId": "mxzc18b8f4q1uvm",
+      "categoryId": "sides-order",
       "available": true,
       "sizes": [
         {
@@ -416,7 +416,7 @@
     {
       "id": "mxzcs3umg15z5ly",
       "name": "CHICKEN STRIP",
-      "categoryId": "mxzc18b8f4q1uvm",
+      "categoryId": "sides-order",
       "available": true,
       "pricePaisa": 10000,
       "image": "/images/fries.jpg"
@@ -424,7 +424,7 @@
     {
       "id": "mxzcuc1ywd75xtq",
       "name": "CRISPY CHICKEN",
-      "categoryId": "mxzc18b8f4q1uvm",
+      "categoryId": "sides-order",
       "available": true,
       "sizes": [
         {
@@ -449,7 +449,7 @@
     {
       "id": "mxzcv05pwr3xpw2",
       "name": "BBQ WING",
-      "categoryId": "mxzc18b8f4q1uvm",
+      "categoryId": "sides-order",
       "available": true,
       "sizes": [
         {
@@ -466,7 +466,7 @@
     {
       "id": "mxzcxa3hn0wjnpm",
       "name": "FRIES",
-      "categoryId": "mxzc0upwddnc4ov",
+      "categoryId": "fries",
       "available": true,
       "sizes": [
         {
@@ -487,7 +487,7 @@
     {
       "id": "mxzcxqwl4wk0d4v",
       "name": "MASALA FRIES",
-      "categoryId": "mxzc0upwddnc4ov",
+      "categoryId": "fries",
       "available": true,
       "pricePaisa": 20000,
       "image": "/images/fries.jpg"
@@ -495,7 +495,7 @@
     {
       "id": "mxzcyp3hmgxre4t",
       "name": "LOADED FRIES",
-      "categoryId": "mxzc0upwddnc4ov",
+      "categoryId": "fries",
       "available": true,
       "sizes": [
         {
@@ -512,7 +512,7 @@
     {
       "id": "mxzcz13h1np737x",
       "name": "PIZZA FRIES",
-      "categoryId": "mxzc0upwddnc4ov",
+      "categoryId": "fries",
       "available": true,
       "pricePaisa": 55000,
       "image": "/images/fries.jpg"
@@ -520,7 +520,7 @@
     {
       "id": "mxzd0kjwnw9rcmm",
       "name": "COLA NEXT",
-      "categoryId": "mxzc1tfg8y87r3r",
+      "categoryId": "drinks",
       "available": true,
       "sizes": [
         {
@@ -544,7 +544,7 @@
     {
       "id": "mxzd1nacqtuk5bp",
       "name": "FIZZ UP",
-      "categoryId": "mxzc1tfg8y87r3r",
+      "categoryId": "drinks",
       "available": true,
       "sizes": [
         {
@@ -568,7 +568,7 @@
     {
       "id": "mxzd30fo8fu6msk",
       "name": "NEXT CAN",
-      "categoryId": "mxzc1tfg8y87r3r",
+      "categoryId": "drinks",
       "available": true,
       "sizes": [
         {
@@ -588,7 +588,7 @@
     {
       "id": "mxzd47b09fe7w70",
       "name": "COCA COLA CAN",
-      "categoryId": "mxzc1tfg8y87r3r",
+      "categoryId": "drinks",
       "available": true,
       "sizes": [
         {
@@ -608,7 +608,7 @@
     {
       "id": "mxzd4wlvx75ojks",
       "name": "MALT CAN",
-      "categoryId": "mxzc1tfg8y87r3r",
+      "categoryId": "drinks",
       "available": true,
       "sizes": [
         {
@@ -624,77 +624,77 @@
     {
       "id": "mxzd5cgbo9lwh4x",
       "name": "AYLO APPLE",
-      "categoryId": "mxzc1tfg8y87r3r",
+      "categoryId": "drinks",
       "available": true,
       "pricePaisa": 12000
     },
     {
       "id": "mxzd5qgz07w5te0",
       "name": "MANGO JUICE",
-      "categoryId": "mxzc1tfg8y87r3r",
+      "categoryId": "drinks",
       "available": true,
       "pricePaisa": 6000
     },
     {
       "id": "mxzd63wbtn1yra1",
       "name": "BUN",
-      "categoryId": "mxzc23y4knpzahj",
+      "categoryId": "add-on",
       "available": true,
       "pricePaisa": 5000
     },
     {
       "id": "mxzd6l7nrtozsfb",
       "name": "CHESSE",
-      "categoryId": "mxzc23y4knpzahj",
+      "categoryId": "add-on",
       "available": true,
       "pricePaisa": 6000
     },
     {
       "id": "mxzd7183w6xxb3f",
       "name": "OLIVE",
-      "categoryId": "mxzc23y4knpzahj",
+      "categoryId": "add-on",
       "available": true,
       "pricePaisa": 5000
     },
     {
       "id": "mxzd7s6j1ljcud0",
       "name": "MAYO",
-      "categoryId": "mxzc1zl8ij43r7p",
+      "categoryId": "dips",
       "available": true,
       "pricePaisa": 6000
     },
     {
       "id": "mxzd8a4qw9qf3r5",
       "name": "BBQ",
-      "categoryId": "mxzc1zl8ij43r7p",
+      "categoryId": "dips",
       "available": true,
       "pricePaisa": 6000
     },
     {
       "id": "mxzd8pb64iuwvi0",
       "name": "GARLIC",
-      "categoryId": "mxzc1zl8ij43r7p",
+      "categoryId": "dips",
       "available": true,
       "pricePaisa": 6000
     },
     {
       "id": "mxzd95t65mkqexz",
       "name": "THAI SWEET CHILLI",
-      "categoryId": "mxzc1zl8ij43r7p",
+      "categoryId": "dips",
       "available": true,
       "pricePaisa": 6000
     },
     {
       "id": "mxzd9k9m490mbfo",
       "name": "HONEY MUSTARD",
-      "categoryId": "mxzc1zl8ij43r7p",
+      "categoryId": "dips",
       "available": true,
       "pricePaisa": 7000
     },
     {
       "id": "mxzd9y2igdk8s6t",
       "name": "DYNAMITE",
-      "categoryId": "mxzc1zl8ij43r7p",
+      "categoryId": "dips",
       "available": true,
       "pricePaisa": 7000
     }

@@ -134,8 +134,8 @@ export default function PublicMenu({ categories, deals, toppings }) {
             <a href="#deals" className="pub-chip">
               🎁 Deals
             </a>
-            {categories.map((c) => (
-              <a key={c.id} href={`#${c.id}`} className="pub-chip">
+            {menuCats.map((c) => (
+              <a key={c.id} href={`#${c.slug || c.id}`} className="pub-chip">
                 {c.title}
               </a>
             ))}
@@ -196,7 +196,7 @@ export default function PublicMenu({ categories, deals, toppings }) {
 
       {/* CATEGORIES */}
       {visibleCats.map((cat) => (
-        <section key={cat.id} id={cat.id} className="pub-menu-section">
+        <section key={cat.id} id={cat.slug || cat.id} className="pub-menu-section">
           <div className="pub-menu-head">
             <div>
               <div className="pub-kicker">
