@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "exportedAt": "2026-12-23T17:04:56.956142Z",
+  "exportedAt": "2026-12-23T17:27:04.017123Z",
   "categories": [
     {
       "id": "mxzbyv2l157uheg",
@@ -699,5 +699,522 @@
       "pricePaisa": 7000
     }
   ],
-  "deals": []
+  "deals": [
+    {
+      "id": "my0dxo09p6chrzs",
+      "name": "deal 1",
+      "pricePaisa": 45100,
+      "components": [
+        {
+          "itemId": "mxzc5af76j5sc1z",
+          "qty": 1,
+          "name": "ZINGER BURGER (ZINGER)",
+          "pricePaisa": 30000,
+          "size": "ZINGER"
+        },
+        {
+          "itemId": "mxzcxa3hn0wjnpm",
+          "qty": 1,
+          "name": "FRIES (REGULAR)",
+          "pricePaisa": 10000,
+          "size": "REGULAR"
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (350ML)",
+          "pricePaisa": 7000,
+          "size": "350ML"
+        }
+      ],
+      "description": "1× ZINGER BURGER (ZINGER) + 1× FRIES (REGULAR) + 1× COLA NEXT (350ML)"
+    },
+    {
+      "id": "my0dyhgx3rse6gp",
+      "name": "DEAL 2",
+      "pricePaisa": 67000,
+      "components": [
+        {
+          "itemId": "mxzc5af76j5sc1z",
+          "qty": 1,
+          "name": "ZINGER BURGER (ZINGER)",
+          "pricePaisa": 30000,
+          "size": "ZINGER"
+        },
+        {
+          "itemId": "mxzc6l1vjijyso1",
+          "qty": 1,
+          "name": "PATTY BURGER",
+          "pricePaisa": 22000
+        },
+        {
+          "itemId": "mxzcxa3hn0wjnpm",
+          "qty": 1,
+          "name": "FRIES (REGULAR)",
+          "pricePaisa": 10000,
+          "size": "REGULAR"
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (350ML)",
+          "pricePaisa": 7000,
+          "size": "350ML"
+        }
+      ],
+      "description": "1× ZINGER BURGER (ZINGER) + 1× PATTY BURGER + 1× FRIES (REGULAR) + 1× COLA NEXT (350ML)"
+    },
+    {
+      "id": "my0dz88hmaq0j1w",
+      "name": "DEAL 3",
+      "pricePaisa": 90000,
+      "components": [
+        {
+          "itemId": "mxzc5af76j5sc1z",
+          "qty": 1,
+          "name": "ZINGER BURGER (ZINGER)",
+          "pricePaisa": 30000,
+          "size": "ZINGER"
+        },
+        {
+          "itemId": "mxzc6l1vjijyso1",
+          "qty": 2,
+          "name": "PATTY BURGER",
+          "pricePaisa": 22000
+        },
+        {
+          "itemId": "mxzcxa3hn0wjnpm",
+          "qty": 1,
+          "name": "FRIES (REGULAR)",
+          "pricePaisa": 10000,
+          "size": "REGULAR"
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (500ML)",
+          "pricePaisa": 10000,
+          "size": "500ML"
+        }
+      ],
+      "description": "1× ZINGER BURGER (ZINGER) + 2× PATTY BURGER + 1× FRIES (REGULAR) + 1× COLA NEXT (500ML)"
+    },
+    {
+      "id": "my0dzxw91bjnke3",
+      "name": "DEAL 4",
+      "pricePaisa": 60000,
+      "components": [
+        {
+          "itemId": "mxzc5af76j5sc1z",
+          "qty": 1,
+          "name": "ZINGER BURGER (ZINGER)",
+          "pricePaisa": 30000,
+          "size": "ZINGER"
+        },
+        {
+          "itemId": "mxzcuc1ywd75xtq",
+          "qty": 1,
+          "name": "CRISPY CHICKEN (LEG)",
+          "pricePaisa": 23000,
+          "size": "LEG"
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (350ML)",
+          "pricePaisa": 7000,
+          "size": "350ML"
+        }
+      ],
+      "description": "1× ZINGER BURGER (ZINGER) + 1× CRISPY CHICKEN (LEG) + 1× COLA NEXT (350ML)"
+    },
+    {
+      "id": "my0e0ugxr1t1ti3",
+      "name": "DEAL 5",
+      "pricePaisa": 52000,
+      "components": [
+        {
+          "itemId": "mxzc6l1vjijyso1",
+          "qty": 1,
+          "name": "PATTY BURGER",
+          "pricePaisa": 22000
+        },
+        {
+          "itemId": "mxzcuc1ywd75xtq",
+          "qty": 1,
+          "name": "CRISPY CHICKEN (LEG)",
+          "pricePaisa": 23000,
+          "size": "LEG"
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (350ML)",
+          "pricePaisa": 7000,
+          "size": "350ML"
+        }
+      ],
+      "description": "1× PATTY BURGER + 1× CRISPY CHICKEN (LEG) + 1× COLA NEXT (350ML)"
+    },
+    {
+      "id": "my0e4xz5vn4k2xm",
+      "name": "HOT DEAL 1",
+      "pricePaisa": 150000,
+      "components": [
+        {
+          "itemId": "mxzcyp3hmgxre4t",
+          "qty": 2,
+          "name": "LOADED FRIES (SMALL)",
+          "pricePaisa": 33000,
+          "size": "SMALL"
+        },
+        {
+          "itemId": "mxzcqonaxf3b50g",
+          "qty": 1,
+          "name": "HOT WINGS (5PC)",
+          "pricePaisa": 25000,
+          "size": "5PC"
+        },
+        {
+          "itemId": "mxzc5af76j5sc1z",
+          "qty": 1,
+          "name": "ZINGER BURGER (ZINGER)",
+          "pricePaisa": 30000,
+          "size": "ZINGER"
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (1.5LITER)",
+          "pricePaisa": 20000,
+          "size": "1.5LITER"
+        },
+        {
+          "itemId": "mxzc6l1vjijyso1",
+          "qty": 1,
+          "name": "PATTY BURGER",
+          "pricePaisa": 22000
+        }
+      ],
+      "description": "2× LOADED FRIES (SMALL) + 1× HOT WINGS (5PC) + 1× ZINGER BURGER (ZINGER) + 1× COLA NEXT (1.5LITER) + 1× PATTY BURGER"
+    },
+    {
+      "id": "my0e6gughihd5h3",
+      "name": "HOT DEAL 2",
+      "pricePaisa": 140000,
+      "components": [
+        {
+          "itemId": "mxzconev9tkkpbz",
+          "qty": 1,
+          "name": "BROAST (QUARTER BROAST)",
+          "pricePaisa": 58000,
+          "size": "QUARTER BROAST"
+        },
+        {
+          "itemId": "mxzc7pq2zwt6gvj",
+          "qty": 1,
+          "name": "FISH BURGER",
+          "pricePaisa": 40000
+        },
+        {
+          "itemId": "mxzcgqz4s519xz5",
+          "qty": 1,
+          "name": "ZINGER PARATHA",
+          "pricePaisa": 33000
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (LITER)",
+          "pricePaisa": 15000,
+          "size": "LITER"
+        }
+      ],
+      "description": "1× BROAST (QUARTER BROAST) + 1× FISH BURGER + 1× ZINGER PARATHA + 1× COLA NEXT (LITER)"
+    },
+    {
+      "id": "my0e7owwo7jy954",
+      "name": "HOT DEAL 3",
+      "pricePaisa": 122000,
+      "components": [
+        {
+          "itemId": "mxzc6l1vjijyso1",
+          "qty": 3,
+          "name": "PATTY BURGER",
+          "pricePaisa": 22000
+        },
+        {
+          "itemId": "mxzca9eybb8npbe",
+          "qty": 2,
+          "name": "CHAPLI BURGER",
+          "pricePaisa": 23000
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (LITER)",
+          "pricePaisa": 15000,
+          "size": "LITER"
+        }
+      ],
+      "description": "3× PATTY BURGER + 2× CHAPLI BURGER + 1× COLA NEXT (LITER)"
+    },
+    {
+      "id": "my0e8u9k0pgmv9v",
+      "name": "HOT DEAL 4",
+      "pricePaisa": 120000,
+      "components": [
+        {
+          "itemId": "mxzceog1o15yzw9",
+          "qty": 5,
+          "name": "CHICKEN SHAWARMA (LARGE)",
+          "pricePaisa": 27000,
+          "size": "LARGE"
+        }
+      ],
+      "description": "5× CHICKEN SHAWARMA (LARGE)"
+    },
+    {
+      "id": "my0eav9kydx9y43",
+      "name": "HOT DEAL 5",
+      "pricePaisa": 150000,
+      "components": [
+        {
+          "itemId": "mxzchtwwoiypozp",
+          "qty": 2,
+          "name": "CHAPLI PARATHA ROLL",
+          "pricePaisa": 28000
+        },
+        {
+          "itemId": "mxzcyp3hmgxre4t",
+          "qty": 1,
+          "name": "LOADED FRIES (SMALL)",
+          "pricePaisa": 33000,
+          "size": "SMALL"
+        },
+        {
+          "itemId": "mxzcpw6vj23l1pd",
+          "qty": 1,
+          "name": "NUGGETS (5PC)",
+          "pricePaisa": 22000,
+          "size": "5PC"
+        },
+        {
+          "itemId": "mxzc7crfdqguhcm",
+          "qty": 1,
+          "name": "JUMBO PATTY",
+          "pricePaisa": 28000
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (LITER)",
+          "pricePaisa": 15000,
+          "size": "LITER"
+        }
+      ],
+      "description": "2× CHAPLI PARATHA ROLL + 1× LOADED FRIES (SMALL) + 1× NUGGETS (5PC) + 1× JUMBO PATTY + 1× COLA NEXT (LITER)"
+    },
+    {
+      "id": "my0ecjl4otelq94",
+      "name": "HOT DEAL 6",
+      "pricePaisa": 72000,
+      "components": [
+        {
+          "itemId": "mxzc6l1vjijyso1",
+          "qty": 1,
+          "name": "PATTY BURGER",
+          "pricePaisa": 22000
+        },
+        {
+          "itemId": "mxzcpw6vj23l1pd",
+          "qty": 1,
+          "name": "NUGGETS (5PC)",
+          "pricePaisa": 22000,
+          "size": "5PC"
+        },
+        {
+          "itemId": "mxzcuc1ywd75xtq",
+          "qty": 1,
+          "name": "CRISPY CHICKEN (LEG)",
+          "pricePaisa": 23000,
+          "size": "LEG"
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (350ML)",
+          "pricePaisa": 7000,
+          "size": "350ML"
+        }
+      ],
+      "description": "1× PATTY BURGER + 1× NUGGETS (5PC) + 1× CRISPY CHICKEN (LEG) + 1× COLA NEXT (350ML)"
+    },
+    {
+      "id": "my0eeug8wxhjiaj",
+      "name": "HOT DEAL 7",
+      "pricePaisa": 75000,
+      "components": [
+        {
+          "itemId": "mxzcrd9ym82k2pt",
+          "qty": 1,
+          "name": "HOT SHOT (5PC)",
+          "pricePaisa": 18000,
+          "size": "5PC"
+        },
+        {
+          "itemId": "mxzcuc1ywd75xtq",
+          "qty": 1,
+          "name": "CRISPY CHICKEN (LEG)",
+          "pricePaisa": 23000,
+          "size": "LEG"
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (350ML)",
+          "pricePaisa": 7000,
+          "size": "350ML"
+        },
+        {
+          "itemId": "mxzc5af76j5sc1z",
+          "qty": 1,
+          "name": "ZINGER BURGER (ZINGER)",
+          "pricePaisa": 30000,
+          "size": "ZINGER"
+        }
+      ],
+      "description": "1× HOT SHOT (5PC) + 1× CRISPY CHICKEN (LEG) + 1× COLA NEXT (350ML) + 1× ZINGER BURGER (ZINGER)"
+    },
+    {
+      "id": "my0efxnk1ax2rmw",
+      "name": "HOT DEAL 8",
+      "pricePaisa": 95000,
+      "components": [
+        {
+          "itemId": "mxzc7pq2zwt6gvj",
+          "qty": 1,
+          "name": "FISH BURGER",
+          "pricePaisa": 40000
+        },
+        {
+          "itemId": "mxzcuc1ywd75xtq",
+          "qty": 1,
+          "name": "CRISPY CHICKEN (LEG)",
+          "pricePaisa": 23000,
+          "size": "LEG"
+        },
+        {
+          "itemId": "mxzcqonaxf3b50g",
+          "qty": 1,
+          "name": "HOT WINGS (5PC)",
+          "pricePaisa": 25000,
+          "size": "5PC"
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (500ML)",
+          "pricePaisa": 10000,
+          "size": "500ML"
+        }
+      ],
+      "description": "1× FISH BURGER + 1× CRISPY CHICKEN (LEG) + 1× HOT WINGS (5PC) + 1× COLA NEXT (500ML)"
+    },
+    {
+      "id": "my0egm5cwfdbwwa",
+      "name": "HOT DEAL 9",
+      "pricePaisa": 54000,
+      "components": [
+        {
+          "itemId": "mxzcc3zmqxq3dkf",
+          "qty": 2,
+          "name": "CRUNCH BURGER",
+          "pricePaisa": 25000
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (350ML)",
+          "pricePaisa": 7000,
+          "size": "350ML"
+        }
+      ],
+      "description": "2× CRUNCH BURGER + 1× COLA NEXT (350ML)"
+    },
+    {
+      "id": "my0ehv7kny4fifx",
+      "name": "HOT DEAL 10",
+      "pricePaisa": 114900,
+      "components": [
+        {
+          "itemId": "mxzccpopjn2fh79",
+          "qty": 1,
+          "name": "CLASSIC HOT DOG",
+          "pricePaisa": 29000
+        },
+        {
+          "itemId": "mxzcdbdlabw2eh1",
+          "qty": 1,
+          "name": "CRISPY FILLET BURGER",
+          "pricePaisa": 32000
+        },
+        {
+          "itemId": "mxzcfoyxlx3163j",
+          "qty": 1,
+          "name": "FISH SHAWARMA",
+          "pricePaisa": 32000
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (500ML)",
+          "pricePaisa": 10000,
+          "size": "500ML"
+        },
+        {
+          "itemId": "mxzcxa3hn0wjnpm",
+          "qty": 1,
+          "name": "FRIES (SMALL)",
+          "pricePaisa": 15000,
+          "size": "SMALL"
+        }
+      ],
+      "description": "1× CLASSIC HOT DOG + 1× CRISPY FILLET BURGER + 1× FISH SHAWARMA + 1× COLA NEXT (500ML) + 1× FRIES (SMALL)"
+    },
+    {
+      "id": "my0ek8ggcmvopzz",
+      "name": "HOT DEAL 11",
+      "pricePaisa": 120000,
+      "components": [
+        {
+          "itemId": "mxzcjtbs2o9li2x",
+          "qty": 1,
+          "name": "CLUB SANDWICH",
+          "pricePaisa": 40000
+        },
+        {
+          "itemId": "mxzcl1u04ambrl8",
+          "qty": 1,
+          "name": "TIKKA SANDWICH",
+          "pricePaisa": 40000
+        },
+        {
+          "itemId": "mxzd0kjwnw9rcmm",
+          "qty": 1,
+          "name": "COLA NEXT (500ML)",
+          "pricePaisa": 10000,
+          "size": "500ML"
+        },
+        {
+          "itemId": "mxzcv05pwr3xpw2",
+          "qty": 1,
+          "name": "BBQ WING (5PC)",
+          "pricePaisa": 35000,
+          "size": "5PC"
+        }
+      ],
+      "description": "1× CLUB SANDWICH + 1× TIKKA SANDWICH + 1× COLA NEXT (500ML) + 1× BBQ WING (5PC)"
+    }
+  ]
 }
