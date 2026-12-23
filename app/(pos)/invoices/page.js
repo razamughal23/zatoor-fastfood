@@ -7,7 +7,11 @@ import {
   todayStr,
   getOpenShift,
   formatRs,
+  rsToPaisa,
   searchInvoices,
+  invoicePaidPaisa,
+  invoicePendingPaisa,
+  collectPending,
 } from "../../../lib/store";
 import Receipt from "../../../components/Receipt";
 import Kot from "../../../components/Kot";
@@ -34,6 +38,10 @@ export default function InvoicesPage() {
   const [note, setNote] = useState("");
   const [pw, setPw] = useState("");
   const [pwErr, setPwErr] = useState("");
+  // Collect-pending modal state.
+  const [collectFor, setCollectFor] = useState(null);
+  const [collectAmt, setCollectAmt] = useState("");
+  const [collectPayment, setCollectPayment] = useState("Cash");
 
   // Default the date filter to the OPEN SHIFT's business date, so
   // after midnight the shift's bills (stamped with that date) are
@@ -66,6 +74,48 @@ export default function InvoicesPage() {
   const selected = selectedId
     ? data.invoices.find((i) => i.id === selectedId)
     : null;
+
+  function openCollect(inv) {
+    setCollectAmt(String(invoicePendingPaisa(inv) / 100));
+    setCollectPayment(inv.payment === "Online" ? "Online" : "Cash");
+    setCollectFor(inv);
+  }
+
+  function confirmCollect() {
+    if (!collectFor) return;
+    const amountPaisa = rsToPaisa(collectAmt);
+    if (amountPaisa <= 0) {
+      toast.error("Amount likhein — kitne paisay mile hain?");
+      return;
+    }
+    let collected = 0;
+    let remaining = 0;
+    updateData((d) => {
+      // Stamp the collection with the shift open RIGHT NOW so that
+      // shift's drawer counts the money. No shift open = still
+      // recordable, stamped with calendar today.
+      const shift = getOpenShift(d);
+      collected = collectPending(d, collectFor.id, amountPaisa, {
+        shiftId: shift ? shift.id : null,
+        businessDate: shift ? shift.businessDate : todayStr(),
+        payment: collectPayment,
+      });
+      const inv = d.invoices.find((i) => i.id === collectFor.id);
+      remaining = inv ? invoicePendingPaisa(inv) : 0;
+    });
+    setCollectFor(null);
+    refresh();
+    if (collected > 0) {
+      toast.success(
+        `Pending collected: ${formatRs(collected)} (${collectPayment})` +
+          (remaining > 0
+            ? ` — abhi ${formatRs(remaining)} baaki hai`
+            : " — bill pura clear ho gaya ✔")
+      );
+    } else {
+      toast.error("Kuch collect nahi hua — pending pehle hi clear tha?");
+    }
+  }
 
   function openCancel(inv) {
     setReason(CANCEL_REASONS[0]);
@@ -144,7 +194,13 @@ export default function InvoicesPage() {
                 <span className="badge badge-red">CANCELLED</span>
               ) : (
                 <span className="badge badge-green">ACTIVE</span>
-              )}
+              )}{" "}
+              {selected.status === "active" &&
+              invoicePendingPaisa(selected) > 0 ? (
+                <span className="badge badge-orange">
+                  Pending {formatRs(invoicePendingPaisa(selected))}
+                </span>
+              ) : null}
             </h2>
             <div className="spacer" />
             <button
@@ -163,6 +219,16 @@ export default function InvoicesPage() {
             >
               🍳 Print KOT
             </button>
+            {selected.status === "active" &&
+            invoicePendingPaisa(selected) > 0 ? (
+              <button
+                className="btn btn-sm btn-green"
+                onClick={() => openCollect(selected)}
+              >
+                💰 Collect Pending (
+                {formatRs(invoicePendingPaisa(selected))})
+              </button>
+            ) : null}
             {selected.status === "active" ? (
               <button
                 className="btn btn-sm btn-danger"
@@ -272,7 +338,49 @@ export default function InvoicesPage() {
               <span>Total</span>
               <span>{formatRs(selected.totalPaisa)}</span>
             </div>
+            {selected.paidPaisa != null ||
+            invoicePendingPaisa(selected) > 0 ? (
+              <div className="total-row">
+                <span>Paid</span>
+                <span>{formatRs(invoicePaidPaisa(selected))}</span>
+              </div>
+            ) : null}
+            {invoicePendingPaisa(selected) > 0 ? (
+              <div
+                className="total-row"
+                style={{ color: "#c2410c", fontWeight: 800 }}
+              >
+                <span>Pending Balance</span>
+                <span>{formatRs(invoicePendingPaisa(selected))}</span>
+              </div>
+            ) : null}
+            {selected.changePaisa > 0 ? (
+              <>
+                <div className="total-row">
+                  <span>Cash Given</span>
+                  <span>{formatRs(selected.tenderedPaisa)}</span>
+                </div>
+                <div className="total-row">
+                  <span>Change Returned</span>
+                  <span>{formatRs(selected.changePaisa)}</span>
+                </div>
+              </>
+            ) : null}
           </div>
+          {selected.pendingCollections &&
+          selected.pendingCollections.length > 0 ? (
+            <div style={{ marginTop: 12, fontSize: 13.5, color: "#55606e" }}>
+              <strong>Pending collections:</strong>{" "}
+              {selected.pendingCollections
+                .map(
+                  (c) =>
+                    `${formatRs(c.amountPaisa)} (${c.payment}, ${new Date(
+                      c.at
+                    ).toLocaleString("en-GB")})`
+                )
+                .join(" · ")}
+            </div>
+          ) : null}
         </div>
       ) : null}
 
@@ -314,7 +422,13 @@ export default function InvoicesPage() {
                     <span className="badge badge-red">Cancelled</span>
                   ) : (
                     <span className="badge badge-green">Active</span>
-                  )}
+                  )}{" "}
+                  {inv.status === "active" &&
+                  invoicePendingPaisa(inv) > 0 ? (
+                    <span className="badge badge-orange">
+                      Pending {formatRs(invoicePendingPaisa(inv))}
+                    </span>
+                  ) : null}
                 </td>
               </tr>
             ))}
@@ -328,6 +442,71 @@ export default function InvoicesPage() {
           </tbody>
         </table>
       </div>
+
+      {collectFor ? (
+        <div className="modal-overlay" onClick={() => setCollectFor(null)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <h2 style={{ marginTop: 0 }}>
+              Collect Pending — {collectFor.number}
+            </h2>
+            <p style={{ color: "#55606e", fontSize: 14 }}>
+              {collectFor.customerName || collectFor.phone || "Customer"}{" "}
+              ka pending balance{" "}
+              <strong>
+                {formatRs(invoicePendingPaisa(collectFor))}
+              </strong>{" "}
+              hai (bill {formatRs(collectFor.totalPaisa)}, paid{" "}
+              {formatRs(invoicePaidPaisa(collectFor))}).
+              {getOpenShift(data)
+                ? " Ye paisay chal rahi shift ke drawer mein ginay jayenge."
+                : " ⚠️ Koi shift open nahi hai — paisay aaj ki date par record honge, kisi shift ke drawer mein nahi ayenge."}
+            </p>
+            <label className="field">
+              <span>Amount Received (Rs)</span>
+              <input
+                type="number"
+                min="0"
+                step="any"
+                value={collectAmt}
+                onChange={(e) => setCollectAmt(e.target.value)}
+                autoFocus
+              />
+            </label>
+            <div className="row-flex" style={{ marginBottom: 6 }}>
+              <span style={{ fontWeight: 600, fontSize: 14 }}>
+                Payment
+              </span>
+              <div className="toggle-group green">
+                {["Cash", "Online"].map((p) => (
+                  <button
+                    key={p}
+                    className={collectPayment === p ? "active" : ""}
+                    onClick={() => setCollectPayment(p)}
+                  >
+                    {p}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div style={{ display: "flex", gap: 9, marginTop: 12 }}>
+              <button
+                className="btn btn-green"
+                style={{ flex: 1 }}
+                onClick={confirmCollect}
+              >
+                💰 Collect
+              </button>
+              <button
+                className="btn"
+                style={{ flex: 1 }}
+                onClick={() => setCollectFor(null)}
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {cancelFor ? (
         <div className="modal-overlay" onClick={() => setCancelFor(null)}>

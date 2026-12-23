@@ -9,6 +9,7 @@ import {
   daySummary,
   getOpenShift,
   shiftSummary,
+  invoicePendingPaisa,
   formatRs,
   rsToPaisa,
 } from "../../../lib/store";
@@ -31,6 +32,15 @@ export default function DashboardPage() {
   const s = shift ? shiftSummary(data, shift) : daySummary(data, today);
   const floatDate = shift ? shift.businessDate : today;
   const rolledOver = shift && shift.businessDate !== today;
+  // Customer pending across ALL active bills (any shift/day) — paisay
+  // jo customers ne baaki dene hain.
+  const pendingBills = (data.invoices || []).filter(
+    (i) => i.status === "active" && invoicePendingPaisa(i) > 0
+  );
+  const totalPendingPaisa = pendingBills.reduce(
+    (sum, i) => sum + invoicePendingPaisa(i),
+    0
+  );
 
   // Floats live on the open shift (and mirror into dayInfo for legacy
   // views); each saver merges so setting one never wipes the other.
@@ -105,7 +115,12 @@ export default function DashboardPage() {
         <div className="stat-card">
           <div className="stat-label">Cash in Hand</div>
           <div className="stat-value">{formatRs(s.cashPaisa)}</div>
-          <div className="stat-note">Cash bills this shift</div>
+          <div className="stat-note">
+            Cash received this shift
+            {s.pendingCollectedPaisa > 0
+              ? ` · incl. ${formatRs(s.pendingCollectedPaisa)} pending collected`
+              : ""}
+          </div>
         </div>
         <div className="stat-card">
           <div className="stat-label">Online</div>
@@ -138,6 +153,24 @@ export default function DashboardPage() {
             Account Float + Online sale
           </div>
         </div>
+        <Link
+          href="/invoices"
+          className="stat-card"
+          style={{ textDecoration: "none", color: "inherit" }}
+        >
+          <div className="stat-label">Customer Pending</div>
+          <div
+            className="stat-value"
+            style={totalPendingPaisa > 0 ? { color: "#c2410c" } : undefined}
+          >
+            {formatRs(totalPendingPaisa)}
+          </div>
+          <div className="stat-note">
+            {pendingBills.length} bill
+            {pendingBills.length !== 1 ? "s" : ""} pending — Invoices se
+            collect karein
+          </div>
+        </Link>
       </div>
 
       <div className="panel">

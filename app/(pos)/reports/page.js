@@ -5,6 +5,7 @@ import {
   usePosData,
   todayStr,
   formatRs,
+  receivedInScope,
 } from "../../../lib/store";
 
 export default function ReportsPage() {
@@ -19,12 +20,15 @@ export default function ReportsPage() {
       (i) => i.status === "active" && inRange(i.dateStr)
     );
     const totalSalePaisa = active.reduce((s, i) => s + i.totalPaisa, 0);
-    const cashPaisa = active
-      .filter((i) => i.payment !== "Online")
-      .reduce((s, i) => s + i.totalPaisa, 0);
-    const onlinePaisa = active
-      .filter((i) => i.payment === "Online")
-      .reduce((s, i) => s + i.totalPaisa, 0);
+    // Cash/Online = money actually received in the range (part-paid
+    // bills count only what was handed over; pending collected in
+    // the range counts too).
+    const { cashPaisa, onlinePaisa, pendingPaisa, pendingCollectedPaisa } =
+      receivedInScope(
+        data,
+        (inv) => inRange(inv.dateStr),
+        (c) => inRange(c.businessDate)
+      );
     const expensesPaisa = (data.expenses || [])
       .filter((e) => inRange(e.dateStr))
       .reduce((s, e) => s + e.amountPaisa, 0);
@@ -47,6 +51,8 @@ export default function ReportsPage() {
       totalSalePaisa,
       cashPaisa,
       onlinePaisa,
+      pendingPaisa,
+      pendingCollectedPaisa,
       expensesPaisa,
       bills: active.length,
       netPaisa: totalSalePaisa - expensesPaisa,
@@ -115,6 +121,28 @@ export default function ReportsPage() {
           <div className="stat-label">Net (Sale − Expenses)</div>
           <div className="stat-value">{formatRs(report.netPaisa)}</div>
         </div>
+        {report.pendingPaisa > 0 ? (
+          <div className="stat-card">
+            <div className="stat-label">Customer Pending (This Range)</div>
+            <div className="stat-value" style={{ color: "#c2410c" }}>
+              {formatRs(report.pendingPaisa)}
+            </div>
+            <div className="stat-note">
+              Baaki paisay — Cash/Online mein shamil nahi
+            </div>
+          </div>
+        ) : null}
+        {report.pendingCollectedPaisa > 0 ? (
+          <div className="stat-card">
+            <div className="stat-label">Pending Collected</div>
+            <div className="stat-value">
+              {formatRs(report.pendingCollectedPaisa)}
+            </div>
+            <div className="stat-note">
+              Purana pending is range mein mila
+            </div>
+          </div>
+        ) : null}
       </div>
 
       <div className="panel">

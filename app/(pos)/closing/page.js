@@ -79,6 +79,8 @@ export default function ClosingPage() {
       expectedAccountPaisa: s.expectedAccountPaisa,
       countedAccountPaisa,
       accountDifferencePaisa,
+      pendingPaisa: s.pendingPaisa,
+      pendingCollectedPaisa: s.pendingCollectedPaisa,
       closedAt: Date.now(),
     };
     updateData((d) => {
@@ -255,6 +257,29 @@ export default function ClosingPage() {
             <div className="stat-value">{formatRs(s.expectedAccountPaisa)}</div>
             <div className="stat-note">Opening Account + Online</div>
           </div>
+          {s.pendingPaisa > 0 ? (
+            <div className="stat-card">
+              <div className="stat-label">Customer Pending (This Shift)</div>
+              <div className="stat-value" style={{ color: "#c2410c" }}>
+                {formatRs(s.pendingPaisa)}
+              </div>
+              <div className="stat-note">
+                Baaki paisay — drawer mein nahi, customer dega
+              </div>
+            </div>
+          ) : null}
+          {s.pendingCollectedPaisa > 0 ? (
+            <div className="stat-card">
+              <div className="stat-label">Pending Collected</div>
+              <div className="stat-value">
+                {formatRs(s.pendingCollectedPaisa)}
+              </div>
+              <div className="stat-note">
+                Purana pending is shift mein mila — Cash/Online mein
+                shamil hai
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div className="row-flex">

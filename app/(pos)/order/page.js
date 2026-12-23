@@ -6,6 +6,8 @@ import {
   updateData,
   getOpenShift,
   computeTotals,
+  paymentSplit,
+  rsToPaisa,
   formatRs,
   uid,
 } from "../../../lib/store";
@@ -25,6 +27,9 @@ export default function OrderPage() {
   const [discountType, setDiscountType] = useState("flat");
   const [discountValue, setDiscountValue] = useState("");
   const [payment, setPayment] = useState("Cash");
+  // Amount the customer handed over (Rs, as typed). Empty = full
+  // payment. Less than the bill → pending balance; more → change.
+  const [collected, setCollected] = useState("");
   const [printJob, setPrintJob] = useState(null);
   const [savedMsg, setSavedMsg] = useState("");
   // Item with sizes waiting for a size choice (size picker popup).
@@ -36,6 +41,10 @@ export default function OrderPage() {
     () => computeTotals(cart, discountType, discountValue, taxPercent),
     [cart, discountType, discountValue, taxPercent]
   );
+
+  const tenderedPaisa =
+    collected === "" ? null : rsToPaisa(collected);
+  const split = paymentSplit(totals.totalPaisa, tenderedPaisa);
 
   // Fire the print dialog once a print job (bill / KOT) is rendered.
   useEffect(() => {
@@ -188,6 +197,20 @@ export default function OrderPage() {
       return;
     }
     const t = computeTotals(cart, discountType, discountValue, taxPercent);
+    const tendered = collected === "" ? null : rsToPaisa(collected);
+    const pay = paymentSplit(t.totalPaisa, tendered);
+    // Pending balance needs a name or phone — warna pata hi nahi
+    // chalega ke baaki paisay kis customer se lene hain.
+    if (
+      pay.pendingPaisa > 0 &&
+      !customerName.trim() &&
+      !phone.trim()
+    ) {
+      toast.error(
+        `Pending balance ${formatRs(pay.pendingPaisa)} hai — customer ka naam ya phone number likhein, taake pata ho baaki paisay kis se lene hain.`
+      );
+      return;
+    }
     let created = null;
     updateData((d) => {
       // Re-read the open shift from the freshest data inside the save.
@@ -212,6 +235,12 @@ export default function OrderPage() {
         taxPaisa: t.taxPaisa,
         totalPaisa: t.totalPaisa,
         payment,
+        // Collected / pending / change snapshot (integer paisa).
+        tenderedPaisa: tendered,
+        paidPaisa: pay.paidPaisa,
+        pendingPaisa: pay.pendingPaisa,
+        changePaisa: pay.changePaisa,
+        pendingCollections: [],
         status: "active",
       };
       d.invoices.push(created);
@@ -222,9 +251,18 @@ export default function OrderPage() {
     setPhone("");
     setTableNo("");
     setDiscountValue("");
-    setSavedMsg(`Saved ${created.number} — ${formatRs(created.totalPaisa)}`);
+    setCollected("");
+    const payNote =
+      created.pendingPaisa > 0
+        ? ` · Pending balance: ${formatRs(created.pendingPaisa)}`
+        : created.changePaisa > 0
+        ? ` · Change to return: ${formatRs(created.changePaisa)}`
+        : "";
+    setSavedMsg(
+      `Saved ${created.number} — ${formatRs(created.totalPaisa)}${payNote}`
+    );
     toast.success(
-      `Order placed successfully! ${created.number} — ${formatRs(created.totalPaisa)}`
+      `Order placed successfully! ${created.number} — ${formatRs(created.totalPaisa)}${payNote}`
     );
     if (withPrint) {
       setPrintJob({ invoice: created, kind: "both" });
@@ -512,6 +550,101 @@ export default function OrderPage() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div style={{ marginTop: 10, marginBottom: 6 }}>
+            <label className="field" style={{ marginBottom: 6 }}>
+              <span>
+                Collected Amount (Rs) — customer ne kitne diye
+              </span>
+              <input
+                type="number"
+                min="0"
+                step="any"
+                value={collected}
+                onChange={(e) => setCollected(e.target.value)}
+                placeholder="Khali = pura bill mil gaya"
+              />
+            </label>
+            <div className="row-flex" style={{ gap: 6, marginBottom: 8 }}>
+              {[500, 1000, 5000].map((amt) => (
+                <button
+                  key={amt}
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setCollected(String(amt))}
+                >
+                  Rs {amt.toLocaleString("en-US")}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="btn btn-sm"
+                onClick={() =>
+                  setCollected(String(totals.totalPaisa / 100))
+                }
+              >
+                Exact
+              </button>
+              {collected !== "" ? (
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setCollected("")}
+                >
+                  Clear
+                </button>
+              ) : null}
+            </div>
+            {cart.length > 0 ? (
+              <div
+                style={{
+                  background: "#f7f9fb",
+                  border: "1px solid #e3e8ef",
+                  borderRadius: 10,
+                  padding: "9px 12px",
+                  fontSize: 14.5,
+                  lineHeight: 1.55,
+                }}
+              >
+                <div>
+                  Bill Amount:{" "}
+                  <strong>{formatRs(totals.totalPaisa)}</strong>
+                  {tenderedPaisa !== null ? (
+                    <>
+                      {" · "}Collected:{" "}
+                      <strong>{formatRs(tenderedPaisa)}</strong>
+                    </>
+                  ) : null}
+                </div>
+                {split.changePaisa > 0 ? (
+                  <div
+                    style={{
+                      color: "#177245",
+                      fontWeight: 800,
+                      fontSize: 16.5,
+                    }}
+                  >
+                    Change to Return: {formatRs(split.changePaisa)}
+                  </div>
+                ) : split.pendingPaisa > 0 ? (
+                  <div
+                    style={{
+                      color: "#c2410c",
+                      fontWeight: 800,
+                      fontSize: 16.5,
+                    }}
+                  >
+                    Pending Balance: {formatRs(split.pendingPaisa)} —
+                    customer baaki dega
+                  </div>
+                ) : (
+                  <div style={{ color: "#177245", fontWeight: 700 }}>
+                    ✔ Paid in Full
+                  </div>
+                )}
+              </div>
+            ) : null}
           </div>
 
           <div className="totals-box">

@@ -104,6 +104,36 @@ export default function Receipt({ invoice, settings }) {
         <span>Payment</span>
         <span>{invoice.payment}</span>
       </div>
+      {invoice.pendingPaisa > 0 ? (
+        <>
+          <div className="receipt-row">
+            <span>Paid</span>
+            <span>
+              {formatRs(
+                invoice.paidPaisa != null
+                  ? invoice.paidPaisa
+                  : invoice.totalPaisa - invoice.pendingPaisa
+              )}
+            </span>
+          </div>
+          <div className="receipt-row receipt-bold">
+            <span>PENDING BALANCE</span>
+            <span>{formatRs(invoice.pendingPaisa)}</span>
+          </div>
+        </>
+      ) : null}
+      {invoice.changePaisa > 0 ? (
+        <>
+          <div className="receipt-row">
+            <span>Cash Given</span>
+            <span>{formatRs(invoice.tenderedPaisa)}</span>
+          </div>
+          <div className="receipt-row receipt-bold">
+            <span>Change</span>
+            <span>{formatRs(invoice.changePaisa)}</span>
+          </div>
+        </>
+      ) : null}
       {invoice.status === "cancelled" ? (
         <div className="receipt-center receipt-bold">*** CANCELLED ***</div>
       ) : null}

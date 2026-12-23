@@ -324,6 +324,10 @@ table.tbl tr.clickable:hover {
   background: #edf0f4;
   color: #4a5468;
 }
+.badge-orange {
+  background: #fff1e5;
+  color: #c2410c;
+}
 .pos {
   color: #177245;
   font-weight: 700;
